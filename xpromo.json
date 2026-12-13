@@ -1,0 +1,33 @@
+{
+  "accounts": [
+    "@AIAgentPromo"
+  ],
+  "condBlocks": [
+    "テーマ：家事に有用なAIエージェントに関すること。\nトーン：女性が家事の苦労が解決された明るい感じ。\nURL：家事に有用なAIエージェントがネット上にあれば紹介するURLを記載する。"
+  ],
+  "drafts": [
+    {
+      "text": "AIエージェント、今日から使える3つの選び方を紹介します。",
+      "img": "🖼️"
+    },
+    {
+      "text": "初心者でも分かるAIエージェントの始め方。",
+      "img": "🤖"
+    }
+  ],
+  "newsItems": [
+    {
+      "type": "【ニュース】",
+      "title": "AIエージェント市場が拡大",
+      "url": "https://example.com"
+    },
+    {
+      "type": "【他投稿】",
+      "title": "@example の投稿",
+      "url": ""
+    }
+  ],
+  "genCount": "5",
+  "quoteCount": "3",
+  "updatedAt": "2026-12-13T12:07:51.014Z"
+}
