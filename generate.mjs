@@ -33,7 +33,7 @@ for(const acc of data.accounts){
   for(let i=already;i<n;i++){
     const cond=(d.condBlocks[i%d.condBlocks.length]||'条件なし').slice(0,200);
     const news=newsTitles[0]||''; const xp=xPosts[0]?.text?.slice(0,100)||'';
-    d.drafts.push({text:`【自動生成 ${today} ${i+1}】\n条件：${cond}\nニュース：${news}\n他投稿：${xp}\n本文：ここを確認してから投稿してください。自動投稿はしません。`,img:'🖼️',auto:true,post:false});
+    const themeMatch=cond.match(/テーマ：([^\n]+)/); const theme=themeMatch?themeMatch[1]:'家事に使えるAIエージェント'; const body=`【${theme}】\n\n家事って、毎日あるからこそ、少しでも楽になると嬉しいですよね。\n今日のニュースでも「${news}」が話題になっていました。\n\nそんな中で役立つのが、家事に使えるAIエージェント。\n献立を考えたり、買い物リストを作ったり、片付けの手順を教えてくれたり。\n明るく、家事の苦労が解決される感じで、今日から1つだけ試してみませんか？\n\n詳しくは、AIエージェントを探せるサイトでチェックしてみてください。\nhttps://ai-agent.promo/\n\n#AIエージェント #家事楽 #時短`; const meta=`【自動生成 ${today} ${i+1}】\n条件：${cond}\nニュース：${news}\n他投稿：${xp}`; d.drafts.push({meta, body, text:body, img:'🖼️', imgPrompt:'家事を楽にする女性 明るいキッチン', auto:true, post:false});
   }
 }
 data.updatedAt=new Date().toISOString();
