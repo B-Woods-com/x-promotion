@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.34</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.34</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.35</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.35</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
 <div class="card" style="background:#f7f7f7"><button class="black" onclick="toggleSettings()" id="settingsBtn">⚙️ 設定する（アカウント・共有） ▼ 閉じています</button><p class="small">①と②の設定が終わったら、ここは閉じたままで大丈夫です。変更するときだけ開いてください。</p><div id="settingsBox" style="display:none"><div class="card"><b>👤 アカウント <span style='font-size:12px;color:#666'>※ 生成条件・ニュース・下書きは選んだアカウントごとに別々に保存されます</span></b><select onchange="switchAccount(this.value)" id="acc"></select><input id="newAcc" placeholder="追加するアカウント @xxx"><button class="black" onclick="addAcc()">アカウント追加</button><div id="accList"></div>
 <div style="background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px;margin-top:8px"><b>💾 データを守る（アカウント・塊・下書き）</b><div style="font-size:12px;color:#555">ツール更新（index.html差し替え）だけでは、この端末のデータは消えません。ブラウザの履歴削除・別端末・別ブラウザでは消えるので、ここから守れます。</div><div id="backupStatus" style="font-size:12px;color:#555"></div><button onclick="exportBackup()">📥 バックアップを保存（ファイル）</button><button onclick="restoreFromBackup()">↩️ 自動バックアップから戻す</button><label style="display:inline-block;border:1px solid #ccc;padding:8px;border-radius:8px;margin:4px">📂 ファイルから戻す <input type="file" accept=".json,application/json" onchange="importBackupFile(event)" style="display:none"></label></div><p class="small">削除したアカウントは、もう一度追加すれば再登録できます。アカウントはこの端末に保存されます。PCと携帯は別なので、移す時は下の「コピー→貼り付け」を使ってね。</p><button onclick="copyAcc()">アカウントをコピー（PC→携帯へ送る用）</button><textarea id="accShare" rows="2" placeholder="ここに貼り付けて「貼り付けで追加」を押す"></textarea><button class="black" onclick="pasteAcc()">貼り付けで追加する</button><div id="accShareMsg" class="small"></div></div>
 <div class="card"><b>🔄 PC⇄携帯 共有（GitHubを真ん中にする）</b><p class="small">PCで「共有保存」→ 携帯で「共有読み込み」で、生成条件・ニュース/他投稿・下書きが、アカウント別に同じになります。TokenはDeploy Helperと同じ扱いです。共有端末では保存しないでください。</p><input id="ghUser" oninput="saveGhSettings()" placeholder="GitHubユーザー名 例: B-Woods-com"><input id="ghRepo" oninput="saveGhSettings()" value="x-promotion" placeholder="リポジトリ名 例: x-promotion"><input id="ghToken" oninput="saveGhSettings()" type="password" placeholder="GitHub Token ghp_..."><div id="ghStatus" style="font-size:12px;color:#0a7;margin:6px 0">登録済み：読み込み中…</div><label style="display:flex;gap:10px"><input type="checkbox" id="saveGhChk" style="width:22px;height:22px"> <span>この端末にTokenを保存する</span></label><button class="black" onclick="syncSave()">📤 PCから携帯へ送る（共有保存）</button><button class="black" onclick="syncSave()">📤 携帯からPCへ送る（共有保存）</button><br><button class="black" onclick="syncLoad()">📥 受け取る（共有読み込み）</button><p class="small">※ 塊・アカウント・下書きを、GitHubの xpromo.json に送ります。「送る」はどっちの端末からでも同じです。送ったあと、もう片方で「受け取る」を押すと、塊が同じになります。</p><button onclick="clearGh()">Tokenをこの端末から消す</button><div id="syncMsg" class="small"></div><p class="small">※ 初回は「共有保存」を押すと、GitHubに xpromo.json が作られます。リポジトリが無い場合は、GitHubで先に作ってください。</p></div></div></div><div id="currentAccBanner" style="background:#000;color:#fff;padding:10px;border-radius:10px;margin:6px 0;font-weight:bold">現在操作中：読み込み中…</div><div class="card"><b>🔢 生成数設定 (1日あたり)</b><br><label>記事＋画像（セット）の生成数</label><select id="genCount"><option>3</option><option selected>5</option><option>10</option></select><label>引用記事の生成数</label><select id="quoteCount"><option>1</option><option selected>3</option><option>5</option><option>10</option></select><button class="black" onclick="saveCounts()">生成数を保存</button><div class="small">今日の生成予定: 記事+画像 <span id="showGen">5</span>件 / 引用記事 <span id="showQuote">3</span>件</div></div>
@@ -6,7 +6,7 @@
 <div class="card"><b>📰 収集したニュース / 他投稿</b><p class="small">ここに入れたニュース・他投稿は、携帯⇄PCで同期されます。</p><input id="newsTitle" placeholder="例：【ニュース】AIエージェント市場が拡大"><input id="newsUrl" placeholder="リンク URL 例：https://example.com"><select id="newsType"><option>【ニュース】</option><option>【他投稿】</option></select><button class="black" onclick="addNews()">ニュース / 他投稿を追加する</button><br><button onclick="collectNews()">📰 ニュースを収集する</button><button onclick="collectOtherPosts()">🐦 X上の他の投稿を収集する</button><p class="small">※ 今は候補の形で集めます。本物のXの投稿を自動で集めるには、X APIキーが必要です。集めたものは、あなたが「リポストする」を選ぶまでXに上がりません。</p><div id="newsList"></div><hr><div><b>【他投稿】とは</b><p class="small">他のユーザー（または自分自身）の投稿を、元の投稿者の情報を残したまま自分のフォロワーに向けて再共有・拡散する機能</p></div></div>
 <div class="card"><b>✍️ 本日の下書き</b><button onclick="clearOldDrafts()" style="background:#ff4444;color:white;padding:10px;border-radius:10px;width:100%">🗑️ 古い下書きを全部消す</button><div id="drafts"></div></div>
 <div class="card"><p class="small">※ 自動投稿ではありません。必ずあなたが確認してから投稿します。</p></div>
-<div class="card"><b>⏰ 自動生成（毎日10時）</b><p class="small">毎日10時に、生成条件とニュースを使って、塊はランダムに選び、話題は塊の「テーマ」から取ります。塊が5件あれば、5件とも違う話題になります。塊が少ないと、話題が被ります。同じ塊が続かないようにシャッフルします。生成数設定の数だけ下書きに下書きを作ります。自動投稿はしません。必ずあなたが確認してから投稿します。</p><label><input type="checkbox" id="autoGenOn" checked> 毎日10時の自動生成をONにする</label><br><label>生成する時刻 <input type="time" id="autoGenTime" value="10:00"></label><p class="small" id="autoGenStatus">次回：明日10:00（このページを開いたときに実行されます）</p><button class="black" onclick="autoGenerateNow()">今すぐ生成する（試す）</button><div style="background:#f0f7ff;padding:10px;border-radius:10px;margin:8px 0"><b>✍️ Meta AIに作文してもらう</b><p class="small">硬い固定文は使いません。Meta AIに、この塊だけで、Xらしい口語で書いてもらいます。ニュース / 他投稿には使いません。</p><button onclick="copyMetaAiPrompt()">📋 Meta AI用のプロンプトをコピーする</button><textarea id="metaAiPromptBox" rows="3" style="width:100%" placeholder="ここにプロンプトが出ます（コピーできないとき用）"></textarea><textarea id="metaAiDraftInput" rows="5" style="width:100%" placeholder="Meta AIが作った作文を、ここに貼ってください"></textarea><button class="black" onclick="addMetaAiDraft()">貼った作文を下書きにする</button></div><button onclick="checkAutoGen()">10時を過ぎていたら生成する</button><p class="small">※ 閉じたままでも動くように、GitHub Actions（毎日10時 JST）が xpromo.json に下書きを追加します。このページを開いたら、受け取る を押すと、その分が見えます。</p></div><div class="card"><b>📰 自動収集の設定（X APIあり）</b><p class="small">④は、自動で集めたニュース / 他投稿をためる場所です。集まったものは、そのままXに上がりません。あなたが「使う」か「使わない」かを選んでから、下書きの下書きに使います。</p><label><input type="checkbox" id="autoCollectOn" checked> 自動収集をONにする（開いたときに集める）</label><br><button class="black" onclick="autoCollectNow()">今すぐ集める（試す）</button><p class="small" id="collectStatus"></p><p class="small">※ Xの投稿を自動で集めるには、XのAPIキーが必要です。今は、ニュースのリンクを手で入れるか、「今すぐ集める」で下書き用の候補を作る形です。APIを入れたら、本物の自動収集にできます。</p></div></main><script>
+<div class="card"><b>⏰ 自動生成（毎日10時）</b><p class="small">毎日10時に、生成条件とニュースを使って、塊はランダムに選び、話題は塊の「テーマ」から取ります。塊が5件あれば、5件とも違う話題になります。塊が少ないと、話題が被ります。同じ塊が続かないようにシャッフルします。生成数設定の数だけ下書きに下書きを作ります。自動投稿はしません。必ずあなたが確認してから投稿します。</p><label><input type="checkbox" id="autoGenOn" checked> 毎日10時の自動生成をONにする</label><br><label>生成する時刻 <input type="time" id="autoGenTime" value="10:00"></label><p class="small" id="autoGenStatus">次回：明日10:00（このページを開いたときに実行されます）</p><div id="blockBanner" style="background:#fff8e1;padding:8px;border-radius:8px;margin:6px 0;font-size:13px">今の塊：読み込み中…</div><button class="black" onclick="autoGenerateNow()">今すぐ生成する（試す）</button><div style="background:#f0f7ff;padding:10px;border-radius:10px;margin:8px 0"><b>✍️ Meta AIに作文してもらう</b><p class="small">硬い固定文は使いません。Meta AIに、この塊だけで、Xらしい口語で書いてもらいます。ニュース / 他投稿には使いません。</p><button onclick="copyMetaAiPrompt()">📋 Meta AI用のプロンプトをコピーする</button><textarea id="metaAiPromptBox" rows="3" style="width:100%" placeholder="ここにプロンプトが出ます（コピーできないとき用）"></textarea><textarea id="metaAiDraftInput" rows="5" style="width:100%" placeholder="Meta AIが作った作文を、ここに貼ってください"></textarea><button class="black" onclick="addMetaAiDraft()">貼った作文を下書きにする</button></div><button onclick="checkAutoGen()">10時を過ぎていたら生成する</button><p class="small">※ 閉じたままでも動くように、GitHub Actions（毎日10時 JST）が xpromo.json に下書きを追加します。このページを開いたら、受け取る を押すと、その分が見えます。</p></div><div class="card"><b>📰 自動収集の設定（X APIあり）</b><p class="small">④は、自動で集めたニュース / 他投稿をためる場所です。集まったものは、そのままXに上がりません。あなたが「使う」か「使わない」かを選んでから、下書きの下書きに使います。</p><label><input type="checkbox" id="autoCollectOn" checked> 自動収集をONにする（開いたときに集める）</label><br><button class="black" onclick="autoCollectNow()">今すぐ集める（試す）</button><p class="small" id="collectStatus"></p><p class="small">※ Xの投稿を自動で集めるには、XのAPIキーが必要です。今は、ニュースのリンクを手で入れるか、「今すぐ集める」で下書き用の候補を作る形です。APIを入れたら、本物の自動収集にできます。</p></div></main><script>
 let accounts=[];try{accounts=JSON.parse(localStorage.getItem('xpromo_accounts')||'[]');}catch(e){}if(!accounts||!accounts.length)accounts=['@ai_agent_promo','@ai_agent_news'];
 let perAccount={};try{perAccount=JSON.parse(localStorage.getItem('xpromo_per_account')||'{}');}catch(e){perAccount={};}
 let currentAcc=localStorage.getItem('xpromo_current_acc')||accounts[0];
@@ -49,12 +49,19 @@ try{let c=JSON.parse(localStorage.getItem('xpromo_conds')||'[]');if(c.length)con
   else { loadCurrentFromStore(); if((!condBlocks||!condBlocks.length)&&found.length){ condBlocks=found.slice(); d.condBlocks=condBlocks; persistPerAccount(); } }
 }catch(e){}})();
 // v3.30: 初期表示は script の最後で呼ぶ
-// v3.34: 上で宣言済み。
+// v3.35: 上で宣言済み。
 function updateCurrentAccBanner(){let el=document.getElementById('currentAccBanner');if(!el)return;el.textContent='現在操作中：'+(currentAcc||'アカウントがありません')+' ／ このアカウントの生成数です';}
 function renderAcc(){updateCurrentAccBanner();let sel=document.getElementById('acc');sel.innerHTML='';accounts.forEach(a=>{let o=document.createElement('option');o.text=a;o.value=a;if(a===currentAcc)o.selected=true;sel.appendChild(o);});if(sel.value!==currentAcc)sel.value=currentAcc;let list=document.getElementById('accList');list.innerHTML='';accounts.forEach((a,i)=>{let d=document.createElement('div');d.className='acc-row';let s=document.createElement('span');s.textContent=a;let b=document.createElement('button');b.className='red';b.textContent='削除';b.onclick=()=>{if(confirm(a+' を削除しますか？再登録できます。')){let delAcc=accounts[i];accounts.splice(i,1);delete perAccount[delAcc];if(currentAcc===delAcc)currentAcc=accounts[0]||'';if(currentAcc)loadCurrentFromStore();saveAcc();renderAcc();if(typeof renderConds==='function')renderConds();if(typeof renderNews==='function')renderNews();if(typeof renderDrafts==='function')renderDrafts();}};d.appendChild(s);d.appendChild(b);list.appendChild(d);});}
 function addAcc(){let v=document.getElementById('newAcc').value.trim();if(!v)return;if(!v.startsWith('@'))v='@'+v;if(accounts.includes(v)){alert('すでに登録されています');return;}accounts.push(v);ensureAccData(v);saveAcc();document.getElementById('newAcc').value='';renderAcc();alert('追加しました: '+v);}
 let showAllConds=false;
-function renderConds(){let c=document.getElementById('condBlocks');if(!c)return;c.innerHTML='';
+
+function updateBlockBanner(){
+  let el=document.getElementById('blockBanner');
+  if(!el) return;
+  if(!condBlocks.length){el.textContent='今の塊：0件です。塊を作ってください。';return;}
+  el.textContent='今の塊：'+condBlocks.length+'件 → '+condBlocks.map(c=>cleanTopic(topicFromCond(c))||'（無題）').join(' / ');
+}
+function renderConds(){updateBlockBanner();let c=document.getElementById('condBlocks');if(!c)return;c.innerHTML='';
 let total=condBlocks.length;
 let head=document.createElement('div');head.style.cssText='font-size:12px;color:#555;margin:6px 0';head.textContent=total===0?'まだ塊がありません。上の欄から作ってください。':'過去の塊：全'+total+'件 ／ '+(showAllConds?'全部表示中':'最新3件を表示中');c.appendChild(head);
 let shownIdx=[];if(showAllConds){for(let i=total-1;i>=0;i--)shownIdx.push(i);}else{for(let i=total-1;i>=0&&shownIdx.length<3;i--)shownIdx.push(i);}
@@ -162,16 +169,18 @@ function topicFromCond(c){
 }
 function kindOfCond(c){
   let t=String(c||'');
-  if(/中学生|高校生|友達|友人関係|人間関係|SNS/.test(t)) return 'friend';
-  if(/家事|主婦|掃除|洗濯|料理|献立/.test(t)) return 'house';
-  if(/投資|株|FX|資産/.test(t)) return 'money';
-  if(/経理|エクセル|Excel|事務|仕事|会社/.test(t)) return 'work';
+  let m=t.match(/テーマ[：:]([^\n]+)/);
+  let topic=m?m[1]:t.split('\n')[0]||'';
+  if(/競馬|競艇|競輪|予想|馬券|ボートレース|オートレース/.test(topic)) return 'keiba';
+  if(/中学生|高校生|友達|友人関係|人間関係/.test(topic)) return 'friend';
+  if(/家事|主婦|掃除|洗濯|料理|献立/.test(topic)) return 'house';
+  if(/投資|株|FX|資産|家計簿/.test(topic)) return 'money';
+  if(/経理|エクセル|Excel|事務|仕事|会社/.test(topic)) return 'work';
   return 'general';
 }
 
-
 async function findUrlForTopic(topic){
- 
+  // v3.33: 話題に合う本物の記事URLを、GoogleニュースのRSSから探す。見つからなければ空を返す（プレースホルダは出さない）。
   try{
     let q=encodeURIComponent(topic);
     let res=await fetch('https://news.google.com/rss/search?q='+q+'&hl=ja&gl=JP&ceid=JP:ja');
@@ -183,7 +192,7 @@ async function findUrlForTopic(topic){
 }
 function urlFromCond(c){let m=String(c||'').match(/https?:\/\/[^\s）\)]+/); return m?m[0]:'';}
 function makeBodyFromCond(c, newsTxt, i, angle){
- 
+  // v3.32: 固定文は使わない。Xらしい口語で、塊ごとに違う作文にする。1塊だけ使う。指示文は入れない。
   let topic=cleanTopic(angle||topicFromCond(c))||'今日の話題';
   let kind=kindOfCond(c);
   let url=(newsTxt&&/^https?:\/\//.test(newsTxt))?newsTxt:(urlFromCond(c)||'');
@@ -202,6 +211,16 @@ function makeBodyFromCond(c, newsTxt, i, angle){
       '家事、完璧じゃなくていいんだよ。\n今日は1つだけ、AIに任せてみて。\nその分の時間で、お茶飲もう。\n'+url,
       '沼ってる。家事AI、沼ってる。\n最初は「まあ使えるかな」だったのに、今は手放せない。\nみんなの推し家事AI、教えて？\n'+url,
       '夕方、バタバタしないコツ。\n朝にAIへ「今日の段取り、5分で」って聞くだけ。\nそれだけで、夜が全然ちがう。\n'+url
+    ];
+    return pats[Math.floor(Math.random()*pats.length)];
+  }
+  if(kind==='keiba'){
+    let pats=[
+      topic+'、これ、まじで使える。\n気になってた人、1回試してみて。\n'+url,
+      topic+'、わかる人いる？\n予想、毎回ゼロから考えてない？\nAIに「過去の傾向、3つだけ」って聞くだけで、考える時間が減る。\n'+url,
+      topic+'、ガチで助かった。\n「どれ買うか」で迷う時間が、いちばんもったいない。\n今日は1レースだけ、AIに任せてみて。\n'+url,
+      topic+'、沼ってる。\n最初は「まあ」だったのに、今はレース前に必ず見る。\nみんなの推し予想AI、教えて？\n'+url,
+      topic+'、今日は1レースだけ。\n全部当てようとしなくていい。\n1つだけ、楽しんでみて。'
     ];
     return pats[Math.floor(Math.random()*pats.length)];
   }
@@ -234,8 +253,8 @@ function makeBodyFromCond(c, newsTxt, i, angle){
   }
   // general: 話題をそのまま口語で
   let pats=[
-    'これ、まじで使える。\n気になってた人、1回試してみて。\n'+url,
-    'わかる人いる？\nこれ、知らなかったの私だけ？\n試したら、思ったより良かった。\n'+url,
+    topic+'、これ、まじで使える。\n気になってた人、1回試してみて。\n'+url,
+    topic+'、わかる人いる？\nこれ、知らなかったの私だけ？\n試したら、思ったより良かった。\n'+url,
     '今日は1つだけ。\nそれだけで十分。',
     '沼ってる。\n最初は「まあ」だったのに、今は手放せない。\nみんなの推し、教えて？\n'+url
   ];
@@ -269,9 +288,11 @@ async function autoGenerateNow(){
     let order=[];
     for(let k=0;k<condBlocks.length;k++) order.push(k);
     for(let k=order.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));let tmp=order[k];order[k]=order[j];order[j]=tmp;}
+    let usedTopics=[];
     for(let i=0;i<n;i++){
       let c=condBlocks[order[i%order.length]]||'';
       let angle=topicFromCond(c);
+      usedTopics.push(angle);
       let foundUrl='';
       try{foundUrl=await findUrlForTopic(angle);}catch(e){}
       let body='';
@@ -289,15 +310,8 @@ async function autoGenerateNow(){
     drafts.forEach((dd,ii)=>{ if(!dd.imgUrl) dd.imgUrl=POST_IMAGES[ii%POST_IMAGES.length].url; });
     saveAcc();renderDrafts();localStorage.setItem('xpromo_last_autogen',new Date().toISOString());
     let s=document.getElementById('autoGenStatus');if(s)s.textContent='生成しました：'+n+'件（'+new Date().toLocaleString()+'）次回：明日10:00';
-    if(condBlocks.length<n){alert(n+'件作りました。ただ、塊が'+condBlocks.length+'件しかないので、話題が被ることがあります。');}else{alert(n+'件、下書きに作りました。下書きを確認してください。投稿は本文だけです。');}
+    alert(n+'件、下書きに作りました。\n使った塊：\n'+usedTopics.join('\n')+'\n\n下書きを確認してください。投稿は本文だけです。');
   }catch(e){alert('生成で止まりました：'+e.message+'\n一度ページを更新して、もう一度押してください。');}
-}
-function topicFromCond(c){
-  let t=String(c||'');
-  let m=t.match(/テーマ[：:]([^\n。]+)/);
-  if(m) return cleanTopic(m[1])||'今日の話題';
-  let line=t.split('\n')[0]||'';
-  return line.trim().slice(0,40)||'おまかせの話題';
 }
 function checkAutoGen(){let on=document.getElementById('autoGenOn');if(!on||!on.checked)return;let t=document.getElementById('autoGenTime');let hhmm=(t&&t.value)||'10:00';let now=new Date();let today=now.toISOString().slice(0,10);let last=localStorage.getItem('xpromo_last_autogen')||'';if(last.slice(0,10)===today){alert('今日はもう生成済みです。');return;}let cur=now.getHours()*60+now.getMinutes();let parts=hhmm.split(':');let target=parseInt(parts[0],10)*60+parseInt(parts[1],10);if(cur>=target){autoGenerateNow();}else{alert('まだ'+hhmm+'になっていません。');}}
 

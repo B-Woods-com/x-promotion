@@ -32,25 +32,34 @@ for(const acc of data.accounts){
   if(already>=n) continue;
   for(let i=already;i<n;i++){
     const cond=(d.condBlocks[i%d.condBlocks.length]||'条件なし');
-    const cleanTopic=(raw)=>{let t=String(raw||'').replace(/\s+/g,' ').trim(); t=t.replace(/https?:\/\/\S+/g,''); t=t.replace(/記事の投稿.*$/,'').replace(/記事を書く.*$/,''); t=t.replace(/ランダム.*$/,''); t=t.replace(/を探して.*$/,'').replace(/語り口調で.*$/,''); t=t.replace(/を記事.*$/,'').replace(/に対して.*$/,'').replace(/を含む.*$/,''); t=t.replace(/【.*】/g,'').replace(/テーマ[：:]/g,'').trim(); return t.slice(0,40);};
+    const cleanTopic=(raw)=>{let t=String(raw||'').replace(/\s+/g,' ').trim(); t=t.replace(/https?:\/\/\S+/g,''); t=t.replace(/の記事を探し.*$/,'').replace(/記事を探し.*$/,'').replace(/いくつかの記事.*$/,''); t=t.replace(/記事にする.*$/,'').replace(/常に探し.*$/,'').replace(/最新の話題.*$/,'').replace(/最新の話題を.*$/,''); t=t.replace(/記事の投稿.*$/,'').replace(/記事を書く.*$/,''); t=t.replace(/ランダム.*$/,''); t=t.replace(/を探して.*$/,'').replace(/語り口調で.*$/,''); t=t.replace(/を記事.*$/,'').replace(/に対して.*$/,'').replace(/を含む.*$/,''); t=t.replace(/【.*】/g,'').replace(/テーマ[：:]/g,'').trim(); return t.slice(0,40);};
     const themeMatch=cond.match(/テーマ：([^\n]+)/); const theme=cleanTopic(themeMatch?themeMatch[1]:cond.split('\n')[0])||'今日の話題';
     const isFriend=/中学生|高校生|友達|友人関係|SNS/.test(cond);
-    const isHouse=/家事|主婦|掃除|洗濯|料理|献立/.test(cond);
+    const isKeiba=/競馬|競艇|競輪|予想/.test(theme); const isHouse=/家事|主婦|掃除|洗濯|料理|献立/.test(cond);
     const news=newsTitles[0]||'';
-    const patterns=isFriend?[
-      `【今日の話題】${theme}\n\n友達とのやり取り、ちょっと気を使う日もありますよね。\n\n返信のタイミングや、言葉の選び方。そんな小さなことで悩んだら、まず「相手も同じように考えてるかも」と思ってみてください。\n\n今日の1つ、試してみませんか？`,
-      `【今日の話題】${theme}\n\nSNSでの一言が、気になる日もありますよね。\n\n「嫌われたかな」と思ったときは、決めつけずに、1回だけ素直に聞いてみる。それだけで、すれ違いが減ることがあります。\n\n無理のない距離で、大丈夫です。`,
-      `【今日の話題】${theme}\n\n友達関係、うまくいく日も、モヤっとする日もありますよね。\n\n無理に盛り上げなくて大丈夫。聞く側に回ると、相手も話しやすくなります。\n\nよかったら、保存してあとで見返してみてください。`
+    let topicUrl='';
+    try{ const rss=await fetch('https://news.google.com/rss/search?q='+encodeURIComponent(theme)+'&hl=ja&gl=JP&ceid=JP:ja'); const rtxt=await rss.text(); const links=[...rtxt.matchAll(/<link>([^<]+)<\/link>/g)].map(x=>x[1]).filter(u=>u.indexOf('news.google.com')<0); if(links.length) topicUrl=links[Math.floor(Math.random()*links.length)]; }catch(e){}
+    const patterns=isKeiba?[
+      `${theme}、これ、まじで使える。\n気になってた人、1回試してみて。\n${topicUrl}`,
+      `${theme}、わかる人いる？\n予想、毎回ゼロから考えてない？\nAIに「過去の傾向、3つだけ」って聞くだけで、考える時間が減る。\n${topicUrl}`,
+      `${theme}、ガチで助かった。\n「どれ買うか」で迷う時間が、いちばんもったいない。\n今日は1レースだけ、AIに任せてみて。\n${topicUrl}`
+    ]:isFriend?[
+      `これ、わかる人いる？\n既読スルー、まじで気になるよね。\nでも、相手も忙しいだけかも。\n1回だけ、素直に聞いてみて。`,
+      `友達との距離感、むずくない？\n近すぎても、遠すぎても、しんどい。\n「無理しない」が、長続きのコツだと思う。`,
+      `SNSでの一言、気にしすぎちゃうタイプ。\n私もそう。\nでも、気にしすぎてるの、案外自分だけだったりする。`
     ]:isHouse?[
-      `【今日の話題】${theme}\n\n今日の家事、少しだけ楽にしませんか？\n\n掃除・洗濯・料理のうち、1つだけでも「今日は任せる」と決めると、夕方が楽になります。\n\n今日の1つ、試してみませんか？`,
-      `【今日の話題】${theme}\n\n家事の「面倒だな」が、少し減るだけで気持ちが軽くなります。\n\n段取りを先に決めておくと、家事の手間がぐっと減ります。\n\nよかったら、保存してあとで試してみてください。`,
-      `【今日の話題】${theme}\n\n毎日の家事、全部がんばらなくて大丈夫です。\n\n「あとでやる」を減らすだけで、家事はぐっと楽になります。\n\n今日もおつかれさまです。`
+      `家事に最適なAI見つけた！\nまじ、これ、使えるからみんなにおススメ！\n${topicUrl}`,
+      `家計簿とかしんどい・・・\n家計簿AI見つけた。これ、私が今一番はまってる。\n${topicUrl}`,
+      `子供7人の私が確実に言えるのは、何気にAIで物事の大半は片付くということ。。。。`,
+      `これ、ガチで助かった。\n献立考えるの、毎日しんどくない？\nAIに「冷蔵庫の中身で3つ」って聞くだけで、今日の夕飯決まる。`,
+      `わかる人いる？\n洗濯たたむの、永遠に終わらない問題。\nAIに段取りだけ組んでもらったら、まじで楽になった。`,
+      `沼ってる。家事AI、沼ってる。\n最初は「まあ使えるかな」だったのに、今は手放せない。`
     ]:[
-      `【今日の話題】${theme}\n\n今日は1つだけ。\n\nまずは今日できることから。大きく変えなくて大丈夫です。\n\n今日の1つ、試してみませんか？`,
-      `【今日の話題】${theme}\n\n分からないことは、分からないままでいい。\n\n1つずつ、確かめていきましょう。\n\nよかったら、保存してあとで見返してみてください。`,
-      `【今日の話題】${theme}\n\n今日の1つが、明日の楽につながります。\n\n小さな工夫から、始めてみましょう。\n\n今日もおつかれさまです。`
+      `これ、まじで使える。\n気になってた人、1回試してみて。`,
+      `わかる人いる？\nこれ、知らなかったの私だけ？\n試したら、思ったより良かった。`,
+      `今日は1つだけ。\n完璧じゃなくていい。\n1つだけ、やってみて。`
     ];
-    const body=patterns[i%patterns.length];
+    const body=patterns[Math.floor(Math.random()*patterns.length)];
     const meta=`【自動生成 ${today} ${i+1}】\n使った塊：1件だけ（他の塊は混ぜていません）\n条件：${cond.slice(0,200)}\nニュース：${news}`;
     d.drafts.push({meta, body, text:body, img:'🖼️', imgPrompt:'家事を楽にする女性 明るいキッチン', auto:true, post:false});
   }
