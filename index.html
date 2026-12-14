@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.17</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.17</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.18</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.18</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
 <div class="card" style="background:#f7f7f7"><button class="black" onclick="toggleSettings()" id="settingsBtn">⚙️ 設定する（アカウント・共有） ▼ 閉じています</button><p class="small">①と②の設定が終わったら、ここは閉じたままで大丈夫です。変更するときだけ開いてください。</p><div id="settingsBox" style="display:none"><div class="card"><b>👤 アカウント <span style='font-size:12px;color:#666'>※ 生成条件・ニュース・下書きは選んだアカウントごとに別々に保存されます</span></b><select onchange="switchAccount(this.value)" id="acc"></select><input id="newAcc" placeholder="追加するアカウント @xxx"><button class="black" onclick="addAcc()">アカウント追加</button><div id="accList"></div><p class="small">削除したアカウントは、もう一度追加すれば再登録できます。アカウントはこの端末に保存されます。PCと携帯は別なので、移す時は下の「コピー→貼り付け」を使ってね。</p><button onclick="copyAcc()">アカウントをコピー（PC→携帯へ送る用）</button><textarea id="accShare" rows="2" placeholder="ここに貼り付けて「貼り付けで追加」を押す"></textarea><button class="black" onclick="pasteAcc()">貼り付けで追加する</button><div id="accShareMsg" class="small"></div></div>
 <div class="card"><b>🔄 PC⇄携帯 共有（GitHubを真ん中にする）</b><p class="small">PCで「共有保存」→ 携帯で「共有読み込み」で、生成条件・ニュース/他投稿・下書きが、アカウント別に同じになります。TokenはDeploy Helperと同じ扱いです。共有端末では保存しないでください。</p><input id="ghUser" placeholder="GitHubユーザー名 例: B-Woods-com"><input id="ghRepo" value="x-promotion" placeholder="リポジトリ名 例: x-promotion"><input id="ghToken" type="password" placeholder="GitHub Token ghp_..."><label style="display:flex;gap:10px"><input type="checkbox" id="saveGhChk" style="width:22px;height:22px"> <span>この端末にTokenを保存する</span></label><button class="black" onclick="syncSave()">📤 PCから携帯へ送る（共有保存）</button><button class="black" onclick="syncSave()">📤 携帯からPCへ送る（共有保存）</button><br><button class="black" onclick="syncLoad()">📥 受け取る（共有読み込み）</button><p class="small">※ 「送る」はどっちの端末からでも同じボタンです。送ったあと、もう片方で「受け取る」を押してください。</p><button onclick="clearGh()">Tokenをこの端末から消す</button><div id="syncMsg" class="small"></div><p class="small">※ 初回は「共有保存」を押すと、GitHubに xpromo.json が作られます。リポジトリが無い場合は、GitHubで先に作ってください。</p></div></div></div><div class="card"><b>🔢 生成数設定 (1日あたり)</b><br><label>記事＋画像（セット）の生成数</label><select id="genCount"><option>3</option><option selected>5</option><option>10</option></select><label>引用記事の生成数</label><select id="quoteCount"><option>1</option><option selected>3</option><option>5</option><option>10</option></select><button class="black" onclick="saveCounts()">生成数を保存</button><div class="small">今日の生成予定: 記事+画像 <span id="showGen">5</span>件 / 引用記事 <span id="showQuote">3</span>件</div></div>
 <div class="card"><b>🧩 生成条件（ひとつの塊として扱う）</b><p class="small">ひとつひとつの指示ではなく、改行できるひとつの塊で書きます。定型化しません。自由に入力してください。</p><textarea id="condInput" rows="5" placeholder="例）&#10;テーマ：家事に有用なAIエージェントに関すること。&#10;トーン：女性が家事の苦労が解決された明るい感じ。&#10;URL：家事に有用なAIエージェントがネット上にあれば紹介するURLを記載する。"></textarea><button class="black" onclick="addCondBlock()">この塊を追加する</button><button onclick="cancelEditCond()" id="cancelCondBtn" style="display:none">編集をやめる</button><div id="condBlocks"></div></div>
@@ -23,6 +23,62 @@ let newsItems=[{type:'【ニュース】',title:'AIエージェント市場が�
 let drafts=[{text:'AIエージェント、今日から使える3つの選び方を紹介します。',img:'🖼️'},{text:'初心者でも分かるAIエージェントの始め方。',img:'🤖'}];
 function renderAcc(){let sel=document.getElementById('acc');sel.innerHTML='';accounts.forEach(a=>{let o=document.createElement('option');o.text=a;o.value=a;if(a===currentAcc)o.selected=true;sel.appendChild(o);});if(sel.value!==currentAcc)sel.value=currentAcc;let list=document.getElementById('accList');list.innerHTML='';accounts.forEach((a,i)=>{let d=document.createElement('div');d.className='acc-row';let s=document.createElement('span');s.textContent=a;let b=document.createElement('button');b.className='red';b.textContent='削除';b.onclick=()=>{if(confirm(a+' を削除しますか？再登録できます。')){let delAcc=accounts[i];accounts.splice(i,1);delete perAccount[delAcc];if(currentAcc===delAcc)currentAcc=accounts[0]||'';if(currentAcc)loadCurrentFromStore();saveAcc();renderAcc();if(typeof renderConds==='function')renderConds();if(typeof renderNews==='function')renderNews();if(typeof renderDrafts==='function')renderDrafts();}};d.appendChild(s);d.appendChild(b);list.appendChild(d);});}
 function addAcc(){let v=document.getElementById('newAcc').value.trim();if(!v)return;if(!v.startsWith('@'))v='@'+v;if(accounts.includes(v)){alert('すでに登録されています');return;}accounts.push(v);ensureAccData(v);saveAcc();document.getElementById('newAcc').value='';renderAcc();alert('追加しました: '+v);}
+const POST_IMAGES=[
+  {url:'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80', label:'明るいキッチン'},
+  {url:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80', label:'掃除'},
+  {url:'https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?w=800&q=80', label:'料理'},
+  {url:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80', label:'家'},
+  {url:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80', label:'リビング'},
+  {url:'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80', label:'食材'},
+  {url:'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=800&q=80', label:'ダイニング'},
+  {url:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80', label:'部屋'},
+  {url:'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80', label:'キッチン小物'},
+  {url:'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80', label:'くつろぎ'}
+];
+function addCondBlock(){let v=document.getElementById('condInput').value.trim();if(!v)return;if(editingCond>=0){condBlocks[editingCond]=v;editingCond=-1;document.getElementById('cancelCondBtn').style.display='none';}else{condBlocks.push(v);}document.getElementById('condInput').value='';saveAcc();renderConds();}
+function cancelEditCond(){editingCond=-1;document.getElementById('condInput').value='';document.getElementById('cancelCondBtn').style.display='none';}
+function saveCounts(){document.getElementById('showGen').textContent=document.getElementById('genCount').value;document.getElementById('showQuote').textContent=document.getElementById('quoteCount').value;alert('保存しました');}
+const POST_IMAGES=[
+  {url:'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80', label:'明るいキッチン'},
+  {url:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80', label:'掃除'},
+  {url:'https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?w=800&q=80', label:'料理'},
+  {url:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80', label:'家'},
+  {url:'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80', label:'リビング'},
+  {url:'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=800&q=80', label:'食材'},
+  {url:'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=800&q=80', label:'ダイニング'},
+  {url:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80', label:'部屋'},
+  {url:'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80', label:'キッチン小物'},
+  {url:'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80', label:'くつろぎ'}
+];
+function makePostImage(idx, title){
+  return new Promise((resolve)=>{
+    let info=POST_IMAGES[idx%POST_IMAGES.length];
+    let img=new Image(); img.crossOrigin='anonymous';
+    img.onload=()=>{
+      try{
+        let c=document.createElement('canvas'); c.width=1080; c.height=1080;
+        let ctx=c.getContext('2d');
+        // Cover crop
+        let sw=img.width, sh=img.height; let s=Math.max(c.width/sw, c.height/sh); let w=sw*s, h=sh*s;
+        ctx.drawImage(img,(c.width-w)/2,(c.height-h)/2,w,h);
+        // Warm filter + dark gradient bottom for readability (加工: 元画像と異なる)
+        ctx.fillStyle='rgba(255,140,0,0.12)'; ctx.fillRect(0,0,c.width,c.height);
+        let g=ctx.createLinearGradient(0,600,0,1080); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.75)');
+        ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height);
+        // Title text
+        ctx.fillStyle='#fff'; ctx.font='bold 52px sans-serif'; ctx.textAlign='left';
+        let lines=(title||'家事が楽になる').slice(0,30).match(/.{1,14}/g)||['家事が楽になる'];
+        lines.slice(0,3).forEach((ln,i)=>{ ctx.fillText(ln, 60, 860+i*68); });
+        ctx.font='28px sans-serif'; ctx.fillStyle='#FFD700'; ctx.fillText('AIエージェントで家事楽  |  ai-agent.promo', 60, 1030);
+        ctx.font='20px sans-serif'; ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.fillText('※ 写真はイメージです。引用元: Unsplash', 60, 60);
+        resolve(c.toDataURL('image/jpeg',0.9));
+      }catch(e){ resolve(info.url); }
+    };
+    img.onerror=()=>resolve(info.url);
+    img.src=info.url;
+  });
+}
+
 let showAllConds=false;
 function renderConds(){let c=document.getElementById('condBlocks');if(!c)return;c.innerHTML='';
 let total=condBlocks.length;
