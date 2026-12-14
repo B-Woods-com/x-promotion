@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.37</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.37</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.40</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.40</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
 <div class="card" style="background:#f7f7f7"><button class="black" onclick="toggleSettings()" id="settingsBtn">⚙️ 設定する（アカウント・共有） ▼ 閉じています</button><p class="small">①と②の設定が終わったら、ここは閉じたままで大丈夫です。変更するときだけ開いてください。</p><div id="settingsBox" style="display:none"><div class="card"><b>👤 アカウント <span style='font-size:12px;color:#666'>※ 生成条件・ニュース・下書きは選んだアカウントごとに別々に保存されます</span></b><select onchange="switchAccount(this.value)" id="acc"></select><input id="newAcc" placeholder="追加するアカウント @xxx"><button class="black" onclick="addAcc()">アカウント追加</button><div id="accList"></div>
 <div style="background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px;margin-top:8px"><b>💾 データを守る（アカウント・塊・下書き）</b><div style="font-size:12px;color:#555">ツール更新（index.html差し替え）だけでは、この端末のデータは消えません。ブラウザの履歴削除・別端末・別ブラウザでは消えるので、ここから守れます。</div><div id="backupStatus" style="font-size:12px;color:#555"></div><button onclick="exportBackup()">📥 バックアップを保存（ファイル）</button><button onclick="restoreFromBackup()">↩️ 自動バックアップから戻す</button><label style="display:inline-block;border:1px solid #ccc;padding:8px;border-radius:8px;margin:4px">📂 ファイルから戻す <input type="file" accept=".json,application/json" onchange="importBackupFile(event)" style="display:none"></label></div><p class="small">削除したアカウントは、もう一度追加すれば再登録できます。アカウントはこの端末に保存されます。PCと携帯は別なので、移す時は下の「コピー→貼り付け」を使ってね。</p><button onclick="copyAcc()">アカウントをコピー（PC→携帯へ送る用）</button><textarea id="accShare" rows="2" placeholder="ここに貼り付けて「貼り付けで追加」を押す"></textarea><button class="black" onclick="pasteAcc()">貼り付けで追加する</button><div id="accShareMsg" class="small"></div></div>
 <div class="card"><b>🔄 PC⇄携帯 共有（GitHubを真ん中にする）</b><p class="small">PCで「共有保存」→ 携帯で「共有読み込み」で、生成条件・ニュース/他投稿・下書きが、アカウント別に同じになります。TokenはDeploy Helperと同じ扱いです。共有端末では保存しないでください。</p><input id="ghUser" oninput="saveGhSettings()" placeholder="GitHubユーザー名 例: B-Woods-com"><input id="ghRepo" oninput="saveGhSettings()" value="x-promotion" placeholder="リポジトリ名 例: x-promotion"><input id="ghToken" oninput="saveGhSettings()" type="password" placeholder="GitHub Token ghp_..."><div id="ghStatus" style="font-size:12px;color:#0a7;margin:6px 0">登録済み：読み込み中…</div><label style="display:flex;gap:10px"><input type="checkbox" id="saveGhChk" style="width:22px;height:22px"> <span>この端末にTokenを保存する</span></label><button class="black" onclick="syncSave()">📤 PCから携帯へ送る（共有保存）</button><button class="black" onclick="syncSave()">📤 携帯からPCへ送る（共有保存）</button><br><button class="black" onclick="syncLoad()">📥 受け取る（共有読み込み）</button><p class="small">※ 塊・アカウント・下書きを、GitHubの xpromo.json に送ります。「送る」はどっちの端末からでも同じです。送ったあと、もう片方で「受け取る」を押すと、塊が同じになります。</p><button onclick="clearGh()">Tokenをこの端末から消す</button><div id="syncMsg" class="small"></div><p class="small">※ 初回は「共有保存」を押すと、GitHubに xpromo.json が作られます。リポジトリが無い場合は、GitHubで先に作ってください。</p></div></div></div><div id="currentAccBanner" style="background:#000;color:#fff;padding:10px;border-radius:10px;margin:6px 0;font-weight:bold">現在操作中：読み込み中…</div><div class="card"><b>🔢 生成数設定 (1日あたり)</b><br><label>記事＋画像（セット）の生成数</label><select id="genCount"><option>3</option><option selected>5</option><option>10</option></select><label>引用記事の生成数</label><select id="quoteCount"><option>1</option><option selected>3</option><option>5</option><option>10</option></select><button class="black" onclick="saveCounts()">生成数を保存</button><div class="small">今日の生成予定: 記事+画像 <span id="showGen">5</span>件 / 引用記事 <span id="showQuote">3</span>件</div></div>
@@ -6,14 +6,23 @@
 <div class="card"><b>📰 収集したニュース / 他投稿</b><p class="small">ここに入れたニュース・他投稿は、携帯⇄PCで同期されます。</p><input id="newsTitle" placeholder="例：【ニュース】AIエージェント市場が拡大"><input id="newsUrl" placeholder="リンク URL 例：https://example.com"><select id="newsType"><option>【ニュース】</option><option>【他投稿】</option></select><button class="black" onclick="addNews()">ニュース / 他投稿を追加する</button><br><button onclick="collectNews()">📰 ニュースを収集する</button><button onclick="collectOtherPosts()">🐦 X上の他の投稿を収集する</button><p class="small">※ 今は候補の形で集めます。本物のXの投稿を自動で集めるには、X APIキーが必要です。集めたものは、あなたが「リポストする」を選ぶまでXに上がりません。</p><div id="newsList"></div><hr><div><b>【他投稿】とは</b><p class="small">他のユーザー（または自分自身）の投稿を、元の投稿者の情報を残したまま自分のフォロワーに向けて再共有・拡散する機能</p></div></div>
 <div class="card"><b>✍️ 本日の下書き</b><button onclick="clearOldDrafts()" style="background:#ff4444;color:white;padding:10px;border-radius:10px;width:100%">🗑️ 古い下書きを全部消す</button><div id="drafts"></div></div>
 <div class="card"><p class="small">※ 自動投稿ではありません。必ずあなたが確認してから投稿します。</p></div>
-<div class="card"><b>⏰ 自動生成（毎日10時）</b><p class="small">毎日10時に、生成条件とニュースを使って、塊はランダムに選び、話題は塊の「テーマ」から取ります。塊が5件あれば、5件とも違う話題になります。塊が少ないと、話題が被ります。同じ塊が続かないようにシャッフルします。生成数設定の数だけ下書きに下書きを作ります。自動投稿はしません。必ずあなたが確認してから投稿します。</p><label><input type="checkbox" id="autoGenOn" checked> 毎日10時の自動生成をONにする</label><br><label>生成する時刻 <input type="time" id="autoGenTime" value="10:00"></label><p class="small" id="autoGenStatus">次回：明日10:00（このページを開いたときに実行されます）</p><div id="blockBanner" style="background:#fff8e1;padding:8px;border-radius:8px;margin:6px 0;font-size:13px">今の塊：読み込み中…</div><button class="black" onclick="autoGenerateNow()">今すぐ生成する（試す）</button><div style="background:#f0f7ff;padding:10px;border-radius:10px;margin:8px 0"><b>✍️ Meta AIに作文してもらう</b><p class="small">硬い固定文は使いません。Meta AIに、この塊だけで、Xらしい口語で書いてもらいます。ニュース / 他投稿には使いません。</p><button onclick="copyMetaAiPrompt()">📋 Meta AI用のプロンプトをコピーする</button><textarea id="metaAiPromptBox" rows="3" style="width:100%" placeholder="ここにプロンプトが出ます（コピーできないとき用）"></textarea><textarea id="metaAiDraftInput" rows="5" style="width:100%" placeholder="Meta AIが作った作文を、ここに貼ってください"></textarea><button class="black" onclick="addMetaAiDraft()">貼った作文を下書きにする</button></div><button onclick="checkAutoGen()">10時を過ぎていたら生成する</button><p class="small">※ 閉じたままでも動くように、GitHub Actions（毎日10時 JST）が xpromo.json に下書きを追加します。このページを開いたら、受け取る を押すと、その分が見えます。</p></div><div class="card"><b>📰 自動収集の設定（X APIあり）</b><p class="small">④は、自動で集めたニュース / 他投稿をためる場所です。集まったものは、そのままXに上がりません。あなたが「使う」か「使わない」かを選んでから、下書きの下書きに使います。</p><label><input type="checkbox" id="autoCollectOn" checked> 自動収集をONにする（開いたときに集める）</label><br><button class="black" onclick="autoCollectNow()">今すぐ集める（試す）</button><p class="small" id="collectStatus"></p><p class="small">※ Xの投稿を自動で集めるには、XのAPIキーが必要です。今は、ニュースのリンクを手で入れるか、「今すぐ集める」で下書き用の候補を作る形です。APIを入れたら、本物の自動収集にできます。</p></div></main><script>
+<div class="card"><b>⏰ 自動生成（毎日10時）</b><p class="small">毎日10時に、生成条件とニュースを使って、塊はランダムに選び、話題は塊の「テーマ」から取ります。塊が5件あれば、5件とも違う話題になります。塊が少ないと、話題が被ります。同じ塊が続かないようにシャッフルします。生成数設定の数だけ下書きに下書きを作ります。自動投稿はしません。必ずあなたが確認してから投稿します。</p><label><input type="checkbox" id="autoGenOn" checked> 毎日10時の自動生成をONにする</label><br><label>生成する時刻 <input type="time" id="autoGenTime" value="10:00"></label><p class="small" id="autoGenStatus">次回：明日10:00（このページを開いたときに実行されます）</p><div id="blockBanner" style="background:#fff8e1;padding:8px;border-radius:8px;margin:6px 0;font-size:13px">今の塊：読み込み中…</div><button onclick="autoGenerateNow()">ツールだけで作る（簡易・Meta AIなし）</button><div style="background:#f0f7ff;padding:10px;border-radius:10px;margin:8px 0"><b>✍️ Meta AIに作文してもらう（メイン）</b><p class="small">ツールだけの作文は、型の組み合わせに限界があります。だから、作文はMeta AIがします。手順：①下のボタンで5件分のプロンプトをコピー → ②Meta AIに貼る → ③Meta AIの作文を、下の枠に貼って「下書きにする」。画像は、Meta AIの作文から作ります。</p><button class="black" onclick="copyMetaAiBatchPrompt()">📋 Meta AI用のプロンプトをコピーする（5件分・形バラバラ）</button><textarea id="metaAiBatchPromptBox" rows="4" style="width:100%" placeholder="ここに5件分のプロンプトが出ます（コピーできないとき用）"></textarea><textarea id="metaAiBatchInput" rows="8" style="width:100%" placeholder="Meta AIが作った5件分の作文を、ここに貼ってください（---記事1--- の区切りごと）"></textarea><button class="black" onclick="addMetaAiBatchDrafts()">貼った作文を5件の下書きにする</button><hr><p class="small">1件だけ、Meta AIに頼みたいとき：</p><button onclick="copyMetaAiPrompt()">📋 Meta AI用のプロンプトをコピーする（1件分）</button><textarea id="metaAiPromptBox" rows="3" style="width:100%" placeholder="ここにプロンプトが出ます（コピーできないとき用）"></textarea><textarea id="metaAiDraftInput" rows="5" style="width:100%" placeholder="Meta AIが作った作文を、ここに貼ってください"></textarea><button class="black" onclick="addMetaAiDraft()">貼った作文を下書きにする</button></div><button onclick="checkAutoGen()">10時を過ぎていたら生成する</button><p class="small">※ 閉じたままでも動くように、GitHub Actions（毎日10時 JST）が xpromo.json に下書きを追加します。このページを開いたら、受け取る を押すと、その分が見えます。</p></div><div class="card"><b>📰 自動収集の設定（X APIあり）</b><p class="small">④は、自動で集めたニュース / 他投稿をためる場所です。集まったものは、そのままXに上がりません。あなたが「使う」か「使わない」かを選んでから、下書きの下書きに使います。</p><label><input type="checkbox" id="autoCollectOn" checked> 自動収集をONにする（開いたときに集める）</label><br><button class="black" onclick="autoCollectNow()">今すぐ集める（試す）</button><p class="small" id="collectStatus"></p><p class="small">※ Xの投稿を自動で集めるには、XのAPIキーが必要です。今は、ニュースのリンクを手で入れるか、「今すぐ集める」で下書き用の候補を作る形です。APIを入れたら、本物の自動収集にできます。</p></div></main><script>
 let accounts=[];try{accounts=JSON.parse(localStorage.getItem('xpromo_accounts')||'[]');}catch(e){}if(!accounts||!accounts.length)accounts=['@ai_agent_promo','@ai_agent_news'];
 let perAccount={};try{perAccount=JSON.parse(localStorage.getItem('xpromo_per_account')||'{}');}catch(e){perAccount={};}
 let currentAcc=localStorage.getItem('xpromo_current_acc')||accounts[0];
 if(!accounts.includes(currentAcc))currentAcc=accounts[0];
 function defaultAccData(){return{condBlocks:[`テーマ：家事に有用なAIエージェントに関すること。\nトーン：女性が家事の苦労が解決された明るい感じ。\nURL：家事に有用なAIエージェントがネット上にあれば紹介するURLを記載する。`],newsItems:[{type:'【ニュース】',title:'AIエージェント市場が拡大',url:'https://example.com'},{type:'【他投稿】',title:'@example の投稿',url:''}],drafts:[{text:'AIエージェント、今日から使える3つの選び方を紹介します。',img:'🖼️'},{text:'初心者でも分かるAIエージェントの始め方。',img:'🤖'}],genCount:5,quoteCount:3};}
-function ensureAccData(acc){if(!perAccount[acc])perAccount[acc]=defaultAccData();return perAccount[acc];}
+function ensureAccData(acc){if(!perAccount[acc]){ let d=defaultAccData(); try{ let seed=[]; try{ seed=seed.concat(JSON.parse(localStorage.getItem('xpromo_conds')||'[]')); }catch(e){} Object.keys(perAccount||{}).forEach(k=>{ let dd=perAccount[k]; if(dd&&Array.isArray(dd.condBlocks)) seed=seed.concat(dd.condBlocks); }); let seen2=new Set(); let uniq=seed.filter(x=>{ let s=String(x||''); if(!s||seen2.has(s)) return false; seen2.add(s); return true; }); if(uniq.length) d.condBlocks=uniq; }catch(e){} perAccount[acc]=d; }return perAccount[acc];}
 function persistPerAccount(){try{localStorage.setItem('xpromo_per_account',JSON.stringify(perAccount));localStorage.setItem('xpromo_current_acc',currentAcc);}catch(e){}}
+function rescueBlocks(){
+  let merged=[]; let seen=new Set();
+  let add=(arr)=>{ if(!Array.isArray(arr)) return; arr.forEach(x=>{ let s=String(x||''); if(s && !seen.has(s)){ seen.add(s); merged.push(x); } }); };
+  add(condBlocks);
+  try{ add(JSON.parse(localStorage.getItem('xpromo_conds')||'[]')); }catch(e){}
+  try{ Object.keys(perAccount||{}).forEach(k=>{ let dd=perAccount[k]; if(dd) add(dd.condBlocks); }); }catch(e){}
+  try{ let b=JSON.parse(localStorage.getItem('xpromo_backup_latest')||'{}'); if(b) add(b.conds); }catch(e){}
+  return merged;
+}
 function saveCurrentToStore(){let d=ensureAccData(currentAcc);d.condBlocks=condBlocks;d.newsItems=newsItems;d.drafts=drafts;let g=document.getElementById('genCount');let q=document.getElementById('quoteCount');if(g)d.genCount=g.value;if(q)d.quoteCount=q.value;persistPerAccount();}
 function loadCurrentFromStore(){let d=ensureAccData(currentAcc);condBlocks=d.condBlocks||defaultAccData().condBlocks;newsItems=d.newsItems||[];drafts=d.drafts||[];let g=document.getElementById('genCount');let q=document.getElementById('quoteCount');if(g&&d.genCount)g.value=d.genCount;if(q&&d.quoteCount)q.value=d.quoteCount;}
 function switchAccount(next){if(!next||next===currentAcc)return;saveCurrentToStore();currentAcc=next;localStorage.setItem('xpromo_current_acc',currentAcc);loadCurrentFromStore();if(typeof renderConds==='function')renderConds();if(typeof renderNews==='function')renderNews();if(typeof renderDrafts==='function')renderDrafts();updateCurrentAccBanner();loadGhForCurrent();}function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}function backupSnapshot(){try{let snap={savedAt:new Date().toISOString(),accounts:accounts,conds:condBlocks,drafts:drafts,news:newsItems,currentAcc:currentAcc};localStorage.setItem('xpromo_backup_latest',JSON.stringify(snap));let st=document.getElementById('backupStatus');if(st)st.textContent='自動バックアップ：'+new Date().toLocaleString();}catch(e){}}
@@ -28,7 +37,7 @@ async function ghApi(path,method,body,token){let user=document.getElementById('g
 function ghB64Encode(str){return btoa(unescape(encodeURIComponent(str)));}
 function ghB64Decode(b64){return decodeURIComponent(escape(atob(b64.replace(/\n/g,''))));}
 async function syncSave(){try{saveGhSettings();saveCurrentToStore();saveAcc();let token=document.getElementById('ghToken').value.trim();let user=document.getElementById('ghUser').value.trim();if(!user||!token){alert('まず GitHubユーザー名とTokenを入れてください。');return;}let m=document.getElementById('syncMsg');if(m)m.textContent='送っています…';let payload={savedAt:new Date().toISOString(),accounts:accounts,currentAcc:currentAcc,perAccount:perAccount,conds:condBlocks,drafts:drafts,news:newsItems};let sha='';try{let cur=await ghApi('xpromo.json','GET',null,token);if(cur&&cur.sha)sha=cur.sha;}catch(e){}let body={message:'xpromo sync '+new Date().toISOString(),content:ghB64Encode(JSON.stringify(payload))};if(sha)body.sha=sha;await ghApi('xpromo.json','PUT',body,token);if(m)m.textContent='送りました：'+new Date().toLocaleString()+'（塊・アカウント・下書き全部）';alert('送りました。もう片方の端末で「受け取る」を押してください。\n塊も一緒に送っています。');}catch(e){let m=document.getElementById('syncMsg');if(m)m.textContent='送れませんでした：'+e.message;alert('送れませんでした：'+e.message);}}
-async function syncLoad(){try{saveGhSettings();let token=document.getElementById('ghToken').value.trim();let user=document.getElementById('ghUser').value.trim();if(!user||!token){alert('まず GitHubユーザー名とTokenを入れてください。');return;}let m=document.getElementById('syncMsg');if(m)m.textContent='受け取っています…';let cur=await ghApi('xpromo.json','GET',null,token);if(!cur||!cur.content){alert('まだ送られたデータがありません。もう片方で「送る」を押してください。');return;}let data=JSON.parse(ghB64Decode(cur.content));if(!confirm('もう片方のデータで上書きしますか？\nアカウント：'+(data.accounts||[]).join('、')+'\n保存：'+(data.savedAt||'')) )return;if(data.accounts)accounts=data.accounts;if(data.perAccount)perAccount=data.perAccount;if(data.currentAcc)currentAcc=data.currentAcc;localStorage.setItem('xpromo_current_acc',currentAcc);persistPerAccount();loadCurrentFromStore();saveAcc();renderAcc();renderConds();renderNews();renderDrafts();loadGhForCurrent();if(m)m.textContent='受け取りました：'+new Date().toLocaleString();alert('受け取りました。塊も同じになりました。');}catch(e){let m=document.getElementById('syncMsg');if(m)m.textContent='受け取れませんでした：'+e.message;alert('受け取れませんでした：'+e.message);}}
+async function syncLoad(){try{saveGhSettings();let token=document.getElementById('ghToken').value.trim();let user=document.getElementById('ghUser').value.trim();if(!user||!token){alert('まず GitHubユーザー名とTokenを入れてください。');return;}let m=document.getElementById('syncMsg');if(m)m.textContent='受け取っています…';let cur=await ghApi('xpromo.json','GET',null,token);if(!cur||!cur.content){alert('まだ送られたデータがありません。もう片方で「送る」を押してください。');return;}let data=JSON.parse(ghB64Decode(cur.content));if(!confirm('もう片方のデータで上書きしますか？\nアカウント：'+(data.accounts||[]).join('、')+'\n保存：'+(data.savedAt||'')) )return;if(data.accounts)accounts=data.accounts;if(data.perAccount)perAccount=data.perAccount;if(data.currentAcc)currentAcc=data.currentAcc;localStorage.setItem('xpromo_current_acc',currentAcc);persistPerAccount();loadCurrentFromStore();let merged2=rescueBlocks();if(merged2.length>condBlocks.length){condBlocks=merged2;saveCurrentToStore();}saveAcc();renderAcc();renderConds();renderNews();renderDrafts();loadGhForCurrent();if(m)m.textContent='受け取りました：'+new Date().toLocaleString();alert('受け取りました。塊も同じになりました。');}catch(e){let m=document.getElementById('syncMsg');if(m)m.textContent='受け取れませんでした：'+e.message;alert('受け取れませんでした：'+e.message);}}
 function clearGh(){try{let t=document.getElementById('ghToken');if(t)t.value='';window._ghTokenSaved='';if(currentAcc){let d=ensureAccData(currentAcc);if(d.gh)d.gh.token='';persistPerAccount();}localStorage.removeItem('xpromo_gh_token');let chk=document.getElementById('saveGhChk');if(chk)chk.checked=false;saveGhSettings();alert('Tokenだけ消しました。ユーザー名・リポジトリは残っています。');}catch(e){}}
 function saveAcc(){try{localStorage.setItem('xpromo_accounts',JSON.stringify(accounts));localStorage.setItem('xpromo_conds',JSON.stringify(condBlocks));localStorage.setItem('xpromo_drafts',JSON.stringify(drafts));localStorage.setItem('xpromo_news',JSON.stringify(newsItems));saveCurrentToStore();backupSnapshot();}catch(e){}}
 let newsItems=[];let drafts=[];
@@ -49,7 +58,7 @@ try{let c=JSON.parse(localStorage.getItem('xpromo_conds')||'[]');if(c.length)con
   else { loadCurrentFromStore(); if((!condBlocks||!condBlocks.length)&&found.length){ condBlocks=found.slice(); d.condBlocks=condBlocks; persistPerAccount(); } }
 }catch(e){}})();
 // v3.30: 初期表示は script の最後で呼ぶ
-// v3.37: 上で宣言済み。
+// v3.39: 上で宣言済み。
 function updateCurrentAccBanner(){let el=document.getElementById('currentAccBanner');if(!el)return;el.textContent='現在操作中：'+(currentAcc||'アカウントがありません')+' ／ このアカウントの生成数です';}
 function renderAcc(){updateCurrentAccBanner();let sel=document.getElementById('acc');sel.innerHTML='';accounts.forEach(a=>{let o=document.createElement('option');o.text=a;o.value=a;if(a===currentAcc)o.selected=true;sel.appendChild(o);});if(sel.value!==currentAcc)sel.value=currentAcc;let list=document.getElementById('accList');list.innerHTML='';accounts.forEach((a,i)=>{let d=document.createElement('div');d.className='acc-row';let s=document.createElement('span');s.textContent=a;let b=document.createElement('button');b.className='red';b.textContent='削除';b.onclick=()=>{if(confirm(a+' を削除しますか？再登録できます。')){let delAcc=accounts[i];accounts.splice(i,1);delete perAccount[delAcc];if(currentAcc===delAcc)currentAcc=accounts[0]||'';if(currentAcc)loadCurrentFromStore();saveAcc();renderAcc();if(typeof renderConds==='function')renderConds();if(typeof renderNews==='function')renderNews();if(typeof renderDrafts==='function')renderDrafts();}};d.appendChild(s);d.appendChild(b);list.appendChild(d);});}
 function addAcc(){let v=document.getElementById('newAcc').value.trim();if(!v)return;if(!v.startsWith('@'))v='@'+v;if(accounts.includes(v)){alert('すでに登録されています');return;}accounts.push(v);ensureAccData(v);saveAcc();document.getElementById('newAcc').value='';renderAcc();alert('追加しました: '+v);}
@@ -187,7 +196,7 @@ function topicFromCond(c){
   if(m) return cleanTopic(m[1])||'今日の話題';
   // テーマ行が無いときは、1行目をそのまま使わない。指示文が混ざるため、2行目以降の短い名詞だけ使う。
   let lines=t.split('\n').map(x=>x.trim()).filter(Boolean);
-  for(let ln of lines){ let cl=cleanTopic(ln); if(cl && !/記事|ランダム|探して|語り口|に対して|https?:/.test(ln)) return cl; }
+  for(let ln of lines){ let cl=cleanTopic(ln); if(cl) return cl; }
   return '今日の話題';
 }
 function kindOfCond(c){
@@ -239,87 +248,72 @@ function makeBodyFromCond(c, newsTxt, i, angle){
   try{ refs=JSON.parse(newsTxt||'[]'); if(!Array.isArray(refs)) refs=[]; }catch(e){ refs=[]; }
   if(!refs.length && url) refs=[{title:'', url:url}];
   let isSummary=/まとめ|要約|複数の記事|いくつかの記事|探して|記事をまとめ|繋げ|つなげ/.test(cond);
-  if(isSummary){
-    let lines=[];
-    lines.push(topic+'、複数の記事を読んでみた。');
-    let shown=refs.slice(0,2);
-    shown.forEach(r=>{ if(r.title) lines.push('・'+r.title); });
-    if(!shown.length) lines.push('・気になる記事を2〜3件、読み比べてみた。');
-    let impressions=[
-      '私の感想は、正直、思ったより動きが早い。様子見してたら、置いていかれそう。',
-      '私の感想は、話が大きいぶん、1つだけ覚えるなら「今、何が変わったか」だと思う。',
-      '私の感想は、賛成・反対より先に、事実を1つずつ見た方がいい。煽りに流されそうになる。',
-      '私の感想は、これ、他人事じゃない。AIを使う側にも、関わってくる話だと思う。',
-      '私の感想は、結論はまだ出ない。でも、知らないままより、知ってた方がいい。'
-    ];
-    lines.push(impressions[Math.floor(Math.random()*impressions.length)]);
-    let linkUrl=(shown[0]&&shown[0].url)||url;
-    if(linkUrl) lines.push(linkUrl);
-    return lines.join('\n');
-  }
-let seed=(i*7+13)%1000;
-  let pick=(arr)=>arr[(i+seed)%arr.length];
-  // 家事: ユーザーの例のニュアンス（まじ使える / しんどい / 7人の私が確実に言える…）
-  if(kind==='house'){
-    let pats=[
-      '家事に最適なAI見つけた！\nまじ、これ、使えるからみんなにおススメ！\n'+url,
-      '家計簿とかしんどい・・・\n家計簿AI見つけた。これ、私が今一番はまってる。\n'+url,
-      '子供7人の私が確実に言えるのは、何気にAIで物事の大半は片付くということ。。。。',
-      'これ、ガチで助かった。\n献立考えるの、毎日しんどくない？\nAIに「冷蔵庫の中身で3つ」って聞くだけで、今日の夕飯決まる。\n'+url,
-      'わかる人いる？\n洗濯たたむの、永遠に終わらない問題。\nAIに段取りだけ組んでもらったら、まじで楽になった。\n'+url,
-      '今日の私、優勝。\n掃除・洗濯・料理、全部やろうとしてた自分に「1つでいい」って言えた。\nAIに任せるって、サボりじゃない。賢さだよ。',
-      'え、これ知らなかったの私だけ？\n買い物リスト、AIが作ってくれる時代。\n「あれ買い忘れた」が、ほぼ無くなった。\n'+url,
-      '家事、完璧じゃなくていいんだよ。\n今日は1つだけ、AIに任せてみて。\nその分の時間で、お茶飲もう。\n'+url,
-      '沼ってる。家事AI、沼ってる。\n最初は「まあ使えるかな」だったのに、今は手放せない。\nみんなの推し家事AI、教えて？\n'+url,
-      '夕方、バタバタしないコツ。\n朝にAIへ「今日の段取り、5分で」って聞くだけ。\nそれだけで、夜が全然ちがう。\n'+url
-    ];
-    return pats[Math.floor(Math.random()*pats.length)];
-  }
-  if(kind==='keiba'){
-    let pats=[
-      topic+'、これ、まじで使える。\n気になってた人、1回試してみて。\n'+url,
-      topic+'、わかる人いる？\n予想、毎回ゼロから考えてない？\nAIに「過去の傾向、3つだけ」って聞くだけで、考える時間が減る。\n'+url,
-      topic+'、ガチで助かった。\n「どれ買うか」で迷う時間が、いちばんもったいない。\n今日は1レースだけ、AIに任せてみて。\n'+url,
-      topic+'、沼ってる。\n最初は「まあ」だったのに、今はレース前に必ず見る。\nみんなの推し予想AI、教えて？\n'+url,
-      topic+'、今日は1レースだけ。\n全部当てようとしなくていい。\n1つだけ、楽しんでみて。'
-    ];
-    return pats[Math.floor(Math.random()*pats.length)];
-  }
-  if(kind==='friend'){
-    let pats=[
-      'これ、わかる人いる？\n既読スルー、まじで気になるよね。\nでも、相手も忙しいだけかも。\n1回だけ、素直に聞いてみて。',
-      '友達との距離感、むずくない？\n近すぎても、遠すぎても、しんどい。\n「無理しない」が、長続きのコツだと思う。',
-      'SNSでの一言、気にしすぎちゃうタイプ。\n私もそう。\nでも、気にしすぎてるの、案外自分だけだったりする。',
-      '「嫌われたかな」って思ったとき。\n決めつけずに、1回だけ聞いてみる。\nそれだけで、モヤモヤが消えること、まじで多い。',
-      '盛り上げなくていいんだよ。\n聞く側に回ると、相手も話しやすくなる。\n無理しない友達関係、いちばん強い。',
-      '返信、すぐ返さなくていい。\n自分のペースでいい。\nそれが許される関係が、本物だと思う。'
-    ];
-    return pats[Math.floor(Math.random()*pats.length)];
-  }
-  if(kind==='money'){
-    let pats=[
-      'お金のこと、まじで後回しにしてた。\nでも、1つだけ整理したら、気持ちが軽くなった。\n今日はそれだけでOK。\n'+url,
-      '投資、難しそうって思ってた。\nでも、分かるものから、少しずつでいいんだって。\n焦らなくていい。\n'+url,
-      '家計簿、しんどいよね。わかる。\nだから、続く形だけ残す。\n完璧じゃなくていい。\n'+url
-    ];
-    return pats[Math.floor(Math.random()*pats.length)];
-  }
-  if(kind==='work'){
-    let pats=[
-      '仕事、全部がんばらなくていい。\n今日は1つだけ、楽にする。\nそれだけで、夕方が変わる。',
-      'これ、ガチで助かった。\n段取りを先に決めるだけで、手間が減る。\n「あとでやる」を減らすだけでいい。',
-      'わかる人いる？\n同じ作業、毎回ゼロから考えてる問題。\n形を1つに決めたら、まじで楽になった。'
-    ];
-    return pats[Math.floor(Math.random()*pats.length)];
-  }
-  // general: 話題をそのまま口語で
-  let pats=[
-    topic+'、これ、まじで使える。\n気になってた人、1回試してみて。\n'+url,
-    topic+'、わかる人いる？\nこれ、知らなかったの私だけ？\n試したら、思ったより良かった。\n'+url,
-    '今日は1つだけ。\nそれだけで十分。',
-    '沼ってる。\n最初は「まあ」だったのに、今は手放せない。\nみんなの推し、教えて？\n'+url
+  let R=Math.random;
+  let pick=(arr)=>arr[Math.floor(R()*arr.length)];
+  let openings=[
+    topic+'、これ知ってた？',
+    topic+'、正直、甘く見てた。',
+    '最近、'+topic+'ばっかり考えてる。',
+    topic+'って、みんなどう思ってる？',
+    '今日は、'+topic+'の話だけするね。',
+    topic+'、1つだけ、言わせて。',
+    'え、'+topic+'って、まだ知らない人いる？',
+    topic+'で、失敗した話していい？'
   ];
-  return pats[Math.floor(Math.random()*pats.length)];
+  let middles={
+    house:['献立、洗濯、掃除。全部やろうとしてた自分、えらすぎ。','「冷蔵庫の中身で3つ」って聞くだけで、夕飯が決まる。','段取りだけ先に組む。それだけで、夜が全然ちがう。','買い物リスト、AIが作る時代。「あれ買い忘れた」が、ほぼ無くなった。','完璧にやらなくていい。1つ任せるだけで、時間が戻ってくる。'],
+    keiba:['予想、毎回ゼロから考えてない？','「どれ買うか」で迷う時間が、いちばんもったいない。','過去の傾向、3つだけ聞く。それで十分だった。','今日は1レースだけ。全部当てようとしなくていい。','レース前に、1回だけ確認する。それが私のルール。'],
+    friend:['既読スルー、まじで気になるよね。','近すぎても、遠すぎても、しんどい。','「嫌われたかな」って思ったとき、決めつけずに1回聞いてみる。','返信、すぐ返さなくていい。自分のペースでいい。','盛り上げなくていい。聞く側に回ると、相手も話しやすくなる。'],
+    money:['お金のこと、後回しにしてた。','投資、難しそうって思ってた。でも、分かるものから少しずつでいい。','家計簿、しんどいよね。だから、続く形だけ残す。','1つだけ整理したら、気持ちが軽くなった。','焦らなくていい。分かるものからでいい。'],
+    work:['仕事、全部がんばらなくていい。','同じ作業、毎回ゼロから考えてる問題。','段取りを先に決めるだけで、手間が減る。','「あとでやる」を減らすだけでいい。','今日は1つだけ、楽にする。'],
+    general:['気になってた人、1回試してみて。','試したら、思ったより良かった。','最初は「まあ」だったのに、今は手放せない。','知らなかったの、私だけ？','1つだけ覚えるなら、これ。']
+  };
+  let closers=[
+    'みんなの推し、教えて？',
+    'わかる人いる？',
+    '今日はこれだけでOK。',
+    '完璧じゃなくていい。1つでいい。',
+    '試した人、感想ちょうだい。',
+    'これ、ガチで助かった。',
+    '明日も、1つだけやってみる。',
+    '保存して、あとで見返して。'
+  ];
+  let impressions=[
+    '私の感想は、正直、思ったより動きが早い。様子見してたら、置いていかれそう。',
+    '私の感想は、話が大きいぶん、1つだけ覚えるなら「今、何が変わったか」だと思う。',
+    '私の感想は、賛成・反対より先に、事実を1つずつ見た方がいい。煽りに流されそうになる。',
+    '私の感想は、これ、他人事じゃない。AIを使う側にも、関わってくる話だと思う。',
+    '私の感想は、結論はまだ出ない。でも、知らないままより、知ってた方がいい。',
+    '私の感想は、ニュースだけ読むと不安になる。でも、中身を見ると、案外やれることがある。',
+    '私の感想は、みんなが騒ぐときこそ、1回立ち止まって、自分で考えたい。',
+    '私の感想は、難しい話に見えて、結局「どう使うか」に戻ってくる。',
+    '私の感想は、1つの記事だけ読むと、偏る。2〜3件読んで、やっと全体が見えた。',
+    '私の感想は、これ、来年には当たり前になってそう。だから今、知っておきたい。',
+    '私の感想は、正直、怖い部分もある。でも、使わない方が、もっと怖いかも。',
+    '私の感想は、政治の話は苦手だった。でも、AIの話だと、自分ごとになる。'
+  ];
+  let mid=middles[kind]||middles.general;
+  let linkUrl=(refs[0]&&refs[0].url)||url;
+  let refLines=refs.filter(r=>r.title).slice(0,3).map(r=>'・'+r.title);
+  if(isSummary){
+    let v=Math.floor(R()*6);
+    if(v===0) return [topic+'、複数の記事を読んでみた。'].concat(refLines.slice(0,2).length?refLines.slice(0,2):['・気になる記事を2〜3件、読み比べてみた。'], pick(impressions), linkUrl).filter(Boolean).join('\n');
+    if(v===1) return [pick(impressions), topic+'について、読んだ記事はこれ。'].concat(refLines.slice(0,2).length?refLines.slice(0,2):['・気になる記事を2〜3件、読み比べてみた。'], linkUrl).filter(Boolean).join('\n');
+    if(v===2) return [topic+'って、結局どうなの？', '2〜3件、読んでみた。'].concat(refLines.slice(0,2).length?refLines.slice(0,2):['・気になる記事を読み比べてみた。'], pick(impressions), 'みんなは、どう思う？', linkUrl).filter(Boolean).join('\n');
+    if(v===3) return [topic+'、1件だけ深掘り。', refLines[0]||'・気になる記事を1件、じっくり読んでみた。', pick(impressions), linkUrl].filter(Boolean).join('\n');
+    if(v===4) return [topic+'、読んだ記事まとめ。'].concat(refLines.length?refLines:['・気になる記事を2〜3件、読み比べてみた。'], pick(impressions), '保存して、あとで見返して。', linkUrl).filter(Boolean).join('\n');
+    return [topic+'、今日はこれだけ。', pick(impressions), linkUrl].filter(Boolean).join('\n');
+  }
+  let v=Math.floor(R()*8);
+  let m1=pick(mid), m2=pick(mid);
+  if(v===0) return [pick(openings), m1, pick(closers), linkUrl].filter(Boolean).join('\n');
+  if(v===1) return [topic+'で、失敗した。', m1, 'でも、'+m2, pick(closers), linkUrl].filter(Boolean).join('\n');
+  if(v===2) return [m1, m2, pick(closers)].filter(Boolean).join('\n');
+  if(v===3) return [topic+'、3つだけ。', '1. '+m1, '2. '+m2, '3. '+pick(closers), linkUrl].filter(Boolean).join('\n');
+  if(v===4) return ['前は、'+m1, '今は、'+m2, 'だから、'+pick(closers), linkUrl].filter(Boolean).join('\n');
+  if(v===5) return [pick(impressions).replace('私の感想は、','正直、'), m1, linkUrl].filter(Boolean).join('\n');
+  if(v===6) return [topic+'、おすすめ。', m1, '気になる人は、1回だけ試してみて。', linkUrl].filter(Boolean).join('\n');
+  return [topic+'、今日は1つだけ。', m1, pick(closers)].filter(Boolean).join('\n');
 }
 // v3.32: Meta AI に作文してもらうためのプロンプト。コピーして Meta AI に貼るだけ。
 function metaAiPromptForCond(){
@@ -334,6 +328,65 @@ function copyMetaAiPrompt(){
   let p=metaAiPromptForCond(); if(!p) return;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p).then(()=>alert('Meta AI用のプロンプトをコピーしました。Meta AIに貼って、作文してもらってください。')); } else { let ta=document.getElementById('metaAiPromptBox'); if(ta){ta.value=p; ta.select();} alert('下の枠にプロンプトが出ました。コピーしてください。'); }
 }
+async function buildMetaAiBatchPrompt(){
+  saveCurrentToStore();
+  let rescued=rescueBlocks();
+  if(rescued.length>condBlocks.length){ condBlocks=rescued; saveCurrentToStore(); saveAcc(); }
+  if(!condBlocks.length){ alert('塊が1件もありません。まず塊を作ってください。'); return ''; }
+  let n=getGenCountVal();
+  let order=[]; for(let k=0;k<condBlocks.length;k++) order.push(k);
+  for(let k=order.length-1;k>0;k--){ let j=Math.floor(Math.random()*(k+1)); let tmp=order[k]; order[k]=order[j]; order[j]=tmp; }
+  let structures=[
+    '形：疑問から入る。「〜って、結局どうなの？」→ 参考記事2件 → 感想 → 読者に問いかける。',
+    '形：感想から入る。感想 → 読んだ記事2件 → リンク。',
+    '形：1件だけ深掘り。1件の記事 → 感想 → リンク。',
+    '形：失敗談から入る。「〜で、失敗した」→ 気づき → 読者に問いかける。',
+    '形：3つリスト。「〜、3つだけ」→ 1. 2. 3. → リンク。',
+    '形：前後比較。「前は、〜」「今は、〜」「だから、〜」→ リンク。',
+    '形：短い1本。話題 → 感想1文 → リンク。長くしない。',
+    '形：おすすめ型。「〜、おすすめ」→ 理由1つ → 「気になる人は、1回だけ試してみて」→ リンク。'
+  ];
+  let parts=[];
+  parts.push('あなたはXの投稿文を作る人です。以下の'+n+'件の投稿文を作ってください。');
+  parts.push('【ルール】・各記事は、指定された話題1つだけ。他の話題は混ぜない。・条件文・指示文は本文に入れない。・硬い文章はNG。Xで多用される日本語の口語で。一人称で、友達に話すように。・例：「まじ、これ、使える」「しんどい」「わかる人いる？」「ガチで助かった」「沼ってる」「推し」「完璧じゃなくていい」・各記事は3〜5行で短く。・各記事の最後にURLを1つ入れる。・説明は要りません。投稿文だけ出してください。・各記事の前には、必ず「---記事N---」の区切り行を入れてください。');
+  for(let i=0;i<n;i++){
+    let c=condBlocks[order[i%order.length]]||'';
+    let topic=cleanTopic(topicFromCond(c))||'今日の話題';
+    let url=urlFromCond(c)||'';
+    let refs=[];
+    try{ refs=await findNewsForTopic(topic); }catch(e){}
+    let refTxt=refs.slice(0,2).map(r=>'・'+r.title).join('\n') || '（参考記事は、あなたが知っている最近のニュースから1〜2件、具体的に挙げてください）';
+    parts.push('---記事'+(i+1)+'---\n話題：'+topic+'\n'+structures[i%structures.length]+'\n参考記事の候補：\n'+refTxt+'\nURL：'+(url||'（この話題に合う本物のURLを1つ）'));
+  }
+  return parts.join('\n\n');
+}
+async function copyMetaAiBatchPrompt(){
+  let p=await buildMetaAiBatchPrompt(); if(!p) return;
+  let ta=document.getElementById('metaAiBatchPromptBox'); if(ta) ta.value=p;
+  if(navigator.clipboard&&navigator.clipboard.writeText){ try{ await navigator.clipboard.writeText(p); alert('Meta AI用のプロンプト（'+getGenCountVal()+'件分）をコピーしました。Meta AIに貼ってください。'); return; }catch(e){} }
+  alert('下の枠にプロンプトが出ました。コピーして、Meta AIに貼ってください。');
+}
+async function addMetaAiBatchDrafts(){
+  let ta=document.getElementById('metaAiBatchInput'); let v=ta?ta.value.trim():''; if(!v){ alert('Meta AIの作文を貼ってください。'); return; }
+  let chunks=v.split(/---記事\s*\d+\s*---/g).map(x=>x.trim()).filter(Boolean);
+  if(chunks.length<1){ alert('区切り（---記事1---）が見つかりませんでした。Meta AIの出力を、そのまま貼ってください。'); return; }
+  saveCurrentToStore();
+  let rescued=rescueBlocks(); if(rescued.length>condBlocks.length){ condBlocks=rescued; saveCurrentToStore(); saveAcc(); }
+  let made=0;
+  for(let i=0;i<chunks.length;i++){
+    let clean=chunks[i].split('\n').filter(ln=>{ let t=ln.trim(); if(!t) return true; if(/記事の投稿|記事を書く|ランダムでよい|を探して|語り口調で記事|に対して.*ai-agent|を含むAI|ニュースを記事|---記事/.test(t)) return false; if(/^https?:\/\/ai-agent\.pr/.test(t)) return false; return true; }).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+    if(!clean) continue;
+    let c=condBlocks[i%Math.max(1,condBlocks.length)]||'';
+    let topic=cleanTopic(topicFromCond(c))||'今日の話題';
+    let imgUrl='';
+    try{ imgUrl=await makePostImageFromArticle(clean, c); }catch(e){}
+    drafts.push({meta:'【Meta AI作文 '+new Date().toLocaleDateString()+' '+(drafts.length+1)+'】\n使った塊：1件だけ（他の塊は混ぜていません）\n話題：'+topic+'\n条件：'+String(c).slice(0,200), body:clean, text:clean, img:'🖼️', imgUrl:imgUrl, imgPrompt:'Meta AIの作文に合う画像', auto:true, post:false, blockIndex:i%Math.max(1,condBlocks.length)});
+    made++;
+  }
+  if(ta) ta.value='';
+  saveAcc(); renderDrafts();
+  alert('Meta AIの作文を、'+made+'件、下書きにしました。');
+}
 function addMetaAiDraft(){
   let ta=document.getElementById('metaAiDraftInput'); let v=ta?ta.value.trim():''; if(!v){alert('Meta AIの作文を貼ってください。');return;}
   // 貼られた作文も、指示文が混ざっていたら落とす
@@ -345,6 +398,11 @@ function addMetaAiDraft(){
 async function autoGenerateNow(){
   try{
     saveCurrentToStore();
+    let rescued=rescueBlocks();
+    let rescuedCount=rescued.length;
+    if(rescuedCount>condBlocks.length){ condBlocks=rescued; saveCurrentToStore(); saveAcc(); }
+    if(!condBlocks.length){ alert('塊が1件もありません。まず塊を作ってください。'); return; }
+    if(rescuedCount===1){ if(!confirm('塊が1件（家事）しか見つかりませんでした。\nこのまま'+getGenCountVal()+'件とも、同じ塊で作りますか？\n政治など他の塊があるなら、「キャンセル」を押して、塊の欄を確認してください。')) return; }
     let n=getGenCountVal();
     let order=[];
     for(let k=0;k<condBlocks.length;k++) order.push(k);
@@ -374,7 +432,7 @@ async function autoGenerateNow(){
     for(let dd of drafts){ if(!dd.imgUrl){ try{ let cm=''; try{ let m2=String(dd.meta||'').match(/条件：([\s\S]*?)(\nニュース：|$)/); cm=m2?m2[1]:''; }catch(e){} dd.imgUrl=await makePostImageFromArticle(dd.body||dd.text||'', cm); }catch(e){} } }
     saveAcc();renderDrafts();localStorage.setItem('xpromo_last_autogen',new Date().toISOString());
     let s=document.getElementById('autoGenStatus');if(s)s.textContent='生成しました：'+n+'件（'+new Date().toLocaleString()+'）次回：明日10:00';
-    alert(n+'件、下書きに作りました。\n使った塊：\n'+usedTopics.join('\n')+'\n\n下書きを確認してください。投稿は本文だけです。');
+    alert(n+'件、下書きに作りました。\n塊：全'+condBlocks.length+'件\n使った塊：\n'+usedTopics.join('\n')+'\n\n下書きを確認してください。投稿は本文だけです。');
   }catch(e){alert('生成で止まりました：'+e.message+'\n一度ページを更新して、もう一度押してください。');}
 }
 function checkAutoGen(){let on=document.getElementById('autoGenOn');if(!on||!on.checked)return;let t=document.getElementById('autoGenTime');let hhmm=(t&&t.value)||'10:00';let now=new Date();let today=now.toISOString().slice(0,10);let last=localStorage.getItem('xpromo_last_autogen')||'';if(last.slice(0,10)===today){alert('今日はもう生成済みです。');return;}let cur=now.getHours()*60+now.getMinutes();let parts=hhmm.split(':');let target=parseInt(parts[0],10)*60+parseInt(parts[1],10);if(cur>=target){autoGenerateNow();}else{alert('まだ'+hhmm+'になっていません。');}}
