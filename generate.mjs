@@ -31,19 +31,27 @@ for(const acc of data.accounts){
   const already=d.drafts.filter(x=>x.auto && String(x.text||'').includes(today)).length;
   if(already>=n) continue;
   for(let i=already;i<n;i++){
-    const cond=(d.condBlocks[i%d.condBlocks.length]||'条件なし').slice(0,200);
-    const news=newsTitles[0]||''; const xp=xPosts[0]?.text?.slice(0,100)||'';
-    const themeMatch=cond.match(/テーマ：([^\n]+)/); const theme=themeMatch?themeMatch[1]:'家事に使えるAIエージェント';
-    const newsList2=[news, xp].filter(Boolean);
-    const patterns=[
-      `【${theme}】\n\n家事って、毎日あるからこそ、少しでも楽になると嬉しいですよね。\n今日のニュースでも「${news}」が話題でした。\n\nそんな時に役立つのが、家事に使えるAIエージェント。\n献立を考えたり、買い物リストを作ったり。\n今日から1つだけ、試してみませんか？\n\nhttps://ai-agent.promo/\n\n#AIエージェント #家事楽 #時短`,
-      `【${theme}】時短のコツ\n\n「献立、何にしよう…」で毎日悩んでいませんか？\nニュース「${news}」でも、AIの活用が進んでいます。\n\nAIエージェントに「冷蔵庫の中身で作れる献立を教えて」と聞くだけで、買い物リストまで作ってくれます。\n\nhttps://ai-agent.promo/\n\n#AIエージェント #献立 #時短`,
-      `【${theme}】具体例\n\n今日やってみてほしいのは、これ1つ。\n「明日の片付けの手順を、5分で教えて」\nそうAIに聞くと、優先順位つきで教えてくれます。\nニュース「${news}」の通り、家事こそAIが得意な分野です。\n\nhttps://ai-agent.promo/\n\n#AIエージェント #片付け #家事楽`,
-      `【${theme}】ニュース解説\n\n今日のニュース「${news}」。\n家事の「考える部分」こそ、AIが一番助けてくれます。\n献立・買い物・掃除の順番。\n全部、頭の中で考えなくてよくなります。\n\nhttps://ai-agent.promo/\n\n#AIエージェント #ニュース #家事`,
-      `【${theme}】始め方\n\nAIって難しそう…と思っていませんか？\n最初は、1つだけ聞けばいいんです。\n例：「今日の夕飯、簡単なものを3つ教えて」\nそれだけで、便利さが分かります。\nニュース「${news}」も、そんな身近な使い方から広がっています。\n\nhttps://ai-agent.promo/\n\n#AIエージェント #初心者 #家事楽`
+    const cond=(d.condBlocks[i%d.condBlocks.length]||'条件なし');
+    const cleanTopic=(raw)=>{let t=String(raw||'').replace(/\s+/g,' ').trim(); t=t.replace(/https?:\/\/\S+/g,''); t=t.replace(/記事の投稿.*$/,'').replace(/記事を書く.*$/,''); t=t.replace(/ランダム.*$/,''); t=t.replace(/を探して.*$/,'').replace(/語り口調で.*$/,''); t=t.replace(/を記事.*$/,'').replace(/に対して.*$/,'').replace(/を含む.*$/,''); t=t.replace(/【.*】/g,'').replace(/テーマ[：:]/g,'').trim(); return t.slice(0,40);};
+    const themeMatch=cond.match(/テーマ：([^\n]+)/); const theme=cleanTopic(themeMatch?themeMatch[1]:cond.split('\n')[0])||'今日の話題';
+    const isFriend=/中学生|高校生|友達|友人関係|SNS/.test(cond);
+    const isHouse=/家事|主婦|掃除|洗濯|料理|献立/.test(cond);
+    const news=newsTitles[0]||'';
+    const patterns=isFriend?[
+      `【今日の話題】${theme}\n\n友達とのやり取り、ちょっと気を使う日もありますよね。\n\n返信のタイミングや、言葉の選び方。そんな小さなことで悩んだら、まず「相手も同じように考えてるかも」と思ってみてください。\n\n今日の1つ、試してみませんか？`,
+      `【今日の話題】${theme}\n\nSNSでの一言が、気になる日もありますよね。\n\n「嫌われたかな」と思ったときは、決めつけずに、1回だけ素直に聞いてみる。それだけで、すれ違いが減ることがあります。\n\n無理のない距離で、大丈夫です。`,
+      `【今日の話題】${theme}\n\n友達関係、うまくいく日も、モヤっとする日もありますよね。\n\n無理に盛り上げなくて大丈夫。聞く側に回ると、相手も話しやすくなります。\n\nよかったら、保存してあとで見返してみてください。`
+    ]:isHouse?[
+      `【今日の話題】${theme}\n\n今日の家事、少しだけ楽にしませんか？\n\n掃除・洗濯・料理のうち、1つだけでも「今日は任せる」と決めると、夕方が楽になります。\n\n今日の1つ、試してみませんか？`,
+      `【今日の話題】${theme}\n\n家事の「面倒だな」が、少し減るだけで気持ちが軽くなります。\n\n段取りを先に決めておくと、家事の手間がぐっと減ります。\n\nよかったら、保存してあとで試してみてください。`,
+      `【今日の話題】${theme}\n\n毎日の家事、全部がんばらなくて大丈夫です。\n\n「あとでやる」を減らすだけで、家事はぐっと楽になります。\n\n今日もおつかれさまです。`
+    ]:[
+      `【今日の話題】${theme}\n\n今日は1つだけ。\n\nまずは今日できることから。大きく変えなくて大丈夫です。\n\n今日の1つ、試してみませんか？`,
+      `【今日の話題】${theme}\n\n分からないことは、分からないままでいい。\n\n1つずつ、確かめていきましょう。\n\nよかったら、保存してあとで見返してみてください。`,
+      `【今日の話題】${theme}\n\n今日の1つが、明日の楽につながります。\n\n小さな工夫から、始めてみましょう。\n\n今日もおつかれさまです。`
     ];
     const body=patterns[i%patterns.length];
-    const meta=`【自動生成 ${today} ${i+1}】\n条件：${cond}\nニュース：${news}\n他投稿：${xp}`;
+    const meta=`【自動生成 ${today} ${i+1}】\n使った塊：1件だけ（他の塊は混ぜていません）\n条件：${cond.slice(0,200)}\nニュース：${news}`;
     d.drafts.push({meta, body, text:body, img:'🖼️', imgPrompt:'家事を楽にする女性 明るいキッチン', auto:true, post:false});
   }
 }
