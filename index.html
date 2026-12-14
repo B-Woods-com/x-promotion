@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.35</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.35</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.37</title><style>body{font-family:sans-serif;margin:0;background:#f6f7f9;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style></head><body><header><h1>X-Promotion v3.37</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
 <div class="card" style="background:#f7f7f7"><button class="black" onclick="toggleSettings()" id="settingsBtn">⚙️ 設定する（アカウント・共有） ▼ 閉じています</button><p class="small">①と②の設定が終わったら、ここは閉じたままで大丈夫です。変更するときだけ開いてください。</p><div id="settingsBox" style="display:none"><div class="card"><b>👤 アカウント <span style='font-size:12px;color:#666'>※ 生成条件・ニュース・下書きは選んだアカウントごとに別々に保存されます</span></b><select onchange="switchAccount(this.value)" id="acc"></select><input id="newAcc" placeholder="追加するアカウント @xxx"><button class="black" onclick="addAcc()">アカウント追加</button><div id="accList"></div>
 <div style="background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px;margin-top:8px"><b>💾 データを守る（アカウント・塊・下書き）</b><div style="font-size:12px;color:#555">ツール更新（index.html差し替え）だけでは、この端末のデータは消えません。ブラウザの履歴削除・別端末・別ブラウザでは消えるので、ここから守れます。</div><div id="backupStatus" style="font-size:12px;color:#555"></div><button onclick="exportBackup()">📥 バックアップを保存（ファイル）</button><button onclick="restoreFromBackup()">↩️ 自動バックアップから戻す</button><label style="display:inline-block;border:1px solid #ccc;padding:8px;border-radius:8px;margin:4px">📂 ファイルから戻す <input type="file" accept=".json,application/json" onchange="importBackupFile(event)" style="display:none"></label></div><p class="small">削除したアカウントは、もう一度追加すれば再登録できます。アカウントはこの端末に保存されます。PCと携帯は別なので、移す時は下の「コピー→貼り付け」を使ってね。</p><button onclick="copyAcc()">アカウントをコピー（PC→携帯へ送る用）</button><textarea id="accShare" rows="2" placeholder="ここに貼り付けて「貼り付けで追加」を押す"></textarea><button class="black" onclick="pasteAcc()">貼り付けで追加する</button><div id="accShareMsg" class="small"></div></div>
 <div class="card"><b>🔄 PC⇄携帯 共有（GitHubを真ん中にする）</b><p class="small">PCで「共有保存」→ 携帯で「共有読み込み」で、生成条件・ニュース/他投稿・下書きが、アカウント別に同じになります。TokenはDeploy Helperと同じ扱いです。共有端末では保存しないでください。</p><input id="ghUser" oninput="saveGhSettings()" placeholder="GitHubユーザー名 例: B-Woods-com"><input id="ghRepo" oninput="saveGhSettings()" value="x-promotion" placeholder="リポジトリ名 例: x-promotion"><input id="ghToken" oninput="saveGhSettings()" type="password" placeholder="GitHub Token ghp_..."><div id="ghStatus" style="font-size:12px;color:#0a7;margin:6px 0">登録済み：読み込み中…</div><label style="display:flex;gap:10px"><input type="checkbox" id="saveGhChk" style="width:22px;height:22px"> <span>この端末にTokenを保存する</span></label><button class="black" onclick="syncSave()">📤 PCから携帯へ送る（共有保存）</button><button class="black" onclick="syncSave()">📤 携帯からPCへ送る（共有保存）</button><br><button class="black" onclick="syncLoad()">📥 受け取る（共有読み込み）</button><p class="small">※ 塊・アカウント・下書きを、GitHubの xpromo.json に送ります。「送る」はどっちの端末からでも同じです。送ったあと、もう片方で「受け取る」を押すと、塊が同じになります。</p><button onclick="clearGh()">Tokenをこの端末から消す</button><div id="syncMsg" class="small"></div><p class="small">※ 初回は「共有保存」を押すと、GitHubに xpromo.json が作られます。リポジトリが無い場合は、GitHubで先に作ってください。</p></div></div></div><div id="currentAccBanner" style="background:#000;color:#fff;padding:10px;border-radius:10px;margin:6px 0;font-weight:bold">現在操作中：読み込み中…</div><div class="card"><b>🔢 生成数設定 (1日あたり)</b><br><label>記事＋画像（セット）の生成数</label><select id="genCount"><option>3</option><option selected>5</option><option>10</option></select><label>引用記事の生成数</label><select id="quoteCount"><option>1</option><option selected>3</option><option>5</option><option>10</option></select><button class="black" onclick="saveCounts()">生成数を保存</button><div class="small">今日の生成予定: 記事+画像 <span id="showGen">5</span>件 / 引用記事 <span id="showQuote">3</span>件</div></div>
@@ -49,7 +49,7 @@ try{let c=JSON.parse(localStorage.getItem('xpromo_conds')||'[]');if(c.length)con
   else { loadCurrentFromStore(); if((!condBlocks||!condBlocks.length)&&found.length){ condBlocks=found.slice(); d.condBlocks=condBlocks; persistPerAccount(); } }
 }catch(e){}})();
 // v3.30: 初期表示は script の最後で呼ぶ
-// v3.35: 上で宣言済み。
+// v3.37: 上で宣言済み。
 function updateCurrentAccBanner(){let el=document.getElementById('currentAccBanner');if(!el)return;el.textContent='現在操作中：'+(currentAcc||'アカウントがありません')+' ／ このアカウントの生成数です';}
 function renderAcc(){updateCurrentAccBanner();let sel=document.getElementById('acc');sel.innerHTML='';accounts.forEach(a=>{let o=document.createElement('option');o.text=a;o.value=a;if(a===currentAcc)o.selected=true;sel.appendChild(o);});if(sel.value!==currentAcc)sel.value=currentAcc;let list=document.getElementById('accList');list.innerHTML='';accounts.forEach((a,i)=>{let d=document.createElement('div');d.className='acc-row';let s=document.createElement('span');s.textContent=a;let b=document.createElement('button');b.className='red';b.textContent='削除';b.onclick=()=>{if(confirm(a+' を削除しますか？再登録できます。')){let delAcc=accounts[i];accounts.splice(i,1);delete perAccount[delAcc];if(currentAcc===delAcc)currentAcc=accounts[0]||'';if(currentAcc)loadCurrentFromStore();saveAcc();renderAcc();if(typeof renderConds==='function')renderConds();if(typeof renderNews==='function')renderNews();if(typeof renderDrafts==='function')renderDrafts();}};d.appendChild(s);d.appendChild(b);list.appendChild(d);});}
 function addAcc(){let v=document.getElementById('newAcc').value.trim();if(!v)return;if(!v.startsWith('@'))v='@'+v;if(accounts.includes(v)){alert('すでに登録されています');return;}accounts.push(v);ensureAccData(v);saveAcc();document.getElementById('newAcc').value='';renderAcc();alert('追加しました: '+v);}
@@ -61,7 +61,7 @@ function updateBlockBanner(){
   if(!condBlocks.length){el.textContent='今の塊：0件です。塊を作ってください。';return;}
   el.textContent='今の塊：'+condBlocks.length+'件 → '+condBlocks.map(c=>cleanTopic(topicFromCond(c))||'（無題）').join(' / ');
 }
-function renderConds(){updateBlockBanner();let c=document.getElementById('condBlocks');if(!c)return;c.innerHTML='';
+function renderConds(){let c=document.getElementById('condBlocks');if(!c)return;c.innerHTML='';
 let total=condBlocks.length;
 let head=document.createElement('div');head.style.cssText='font-size:12px;color:#555;margin:6px 0';head.textContent=total===0?'まだ塊がありません。上の欄から作ってください。':'過去の塊：全'+total+'件 ／ '+(showAllConds?'全部表示中':'最新3件を表示中');c.appendChild(head);
 let shownIdx=[];if(showAllConds){for(let i=total-1;i>=0;i--)shownIdx.push(i);}else{for(let i=total-1;i>=0&&shownIdx.length<3;i--)shownIdx.push(i);}
@@ -88,46 +88,69 @@ const POST_IMAGES=[
   {url:'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80', label:'キッチン小物'},
   {url:'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80', label:'くつろぎ'}
 ];
-function makePostImage(idx, title){
+function kindStyle(kind){
+  if(kind==='keiba') return {bg:['#0f2027','#2c5364'], emoji:'🏇', label:'競馬・競艇・競輪'};
+  if(kind==='house') return {bg:['#ff9966','#ff5e62'], emoji:'🏠', label:'家事'};
+  if(kind==='friend') return {bg:['#ff9a9e','#fecfef'], emoji:'💬', label:'友達'};
+  if(kind==='money') return {bg:['#11998e','#38ef7d'], emoji:'💰', label:'お金'};
+  if(kind==='work') return {bg:['#4e54c8','#8f94fb'], emoji:'💼', label:'仕事'};
+  return {bg:['#654ea3','#eaafc8'], emoji:'🤖', label:'AIエージェント'};
+}
+function wrapText(ctx, text, maxChars){
+  let out=[]; let cur='';
+  for(let ch of String(text||'')){ cur+=ch; if(cur.length>=maxChars){ out.push(cur); cur=''; } }
+  if(cur) out.push(cur);
+  return out.slice(0,3);
+}
+function makePostImageFromArticle(body, cond){
   return new Promise((resolve)=>{
-    let info=POST_IMAGES[idx%POST_IMAGES.length];
-    let img=new Image(); img.crossOrigin='anonymous';
-    img.onload=()=>{
-      try{
-        let c=document.createElement('canvas'); c.width=1080; c.height=1080;
-        let ctx=c.getContext('2d');
-        // Cover crop
-        let sw=img.width, sh=img.height; let s=Math.max(c.width/sw, c.height/sh); let w=sw*s, h=sh*s;
-        ctx.drawImage(img,(c.width-w)/2,(c.height-h)/2,w,h);
-        // Warm filter + dark gradient bottom for readability (加工: 元画像と異なる)
-        ctx.fillStyle='rgba(255,140,0,0.12)'; ctx.fillRect(0,0,c.width,c.height);
-        let g=ctx.createLinearGradient(0,600,0,1080); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.75)');
-        ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height);
-        // Title text
-        ctx.fillStyle='#fff'; ctx.font='bold 52px sans-serif'; ctx.textAlign='left';
-        let lines=(title||'家事が楽になる').slice(0,30).match(/.{1,14}/g)||['家事が楽になる'];
-        lines.slice(0,3).forEach((ln,i)=>{ ctx.fillText(ln, 60, 860+i*68); });
-        ctx.font='28px sans-serif'; ctx.fillStyle='#FFD700'; ctx.fillText('AIエージェントで家事楽  |  ai-agent.promo', 60, 1030);
-        ctx.font='20px sans-serif'; ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.fillText('※ 写真はイメージです。引用元: Unsplash', 60, 60);
-        resolve(c.toDataURL('image/jpeg',0.9));
-      }catch(e){ resolve(info.url); }
-    };
-    img.onerror=()=>resolve(info.url);
-    img.src=info.url;
+    let kind=kindOfCond(cond||body||'');
+    let st=kindStyle(kind);
+    let topic=cleanTopic(topicFromCond(cond||'')||'')||'今日の話題';
+    let lines=String(body||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    let refLines=lines.filter(x=>x.startsWith('・')).slice(0,2);
+    let impression=lines.find(x=>x.startsWith('私の感想'))||lines[1]||'';
+    let c=document.createElement('canvas'); c.width=1200; c.height=630;
+    let ctx=c.getContext('2d');
+    let g=ctx.createLinearGradient(0,0,1200,630);
+    g.addColorStop(0, st.bg[0]); g.addColorStop(1, st.bg[1]);
+    ctx.fillStyle=g; ctx.fillRect(0,0,1200,630);
+    ctx.fillStyle='rgba(255,255,255,0.14)';
+    ctx.beginPath(); ctx.arc(1050,110,180,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(120,560,140,0,Math.PI*2); ctx.fill();
+    ctx.font='96px sans-serif'; ctx.fillText(st.emoji, 60, 150);
+    ctx.fillStyle='#fff'; ctx.font='bold 30px sans-serif';
+    ctx.fillText(st.label+'  |  AIエージェント', 200, 90);
+    ctx.font='bold 44px sans-serif';
+    wrapText(ctx, topic, 16).forEach((ln,i)=>{ ctx.fillText(ln, 60, 220+i*56); });
+    ctx.font='26px sans-serif'; ctx.fillStyle='rgba(255,255,255,0.92)';
+    let y=220+wrapText(ctx, topic, 16).length*56+30;
+    if(refLines.length){
+      refLines.forEach(r=>{ wrapText(ctx, r, 24).slice(0,1).forEach(ln=>{ ctx.fillText(ln, 60, y); y+=34; }); });
+      y+=10;
+    }
+    if(impression){
+      ctx.font='bold 28px sans-serif'; ctx.fillStyle='#FFD700';
+      wrapText(ctx, impression, 22).slice(0,2).forEach(ln=>{ ctx.fillText(ln, 60, y); y+=38; });
+    }
+    ctx.font='22px sans-serif'; ctx.fillStyle='rgba(255,255,255,0.75)';
+    ctx.fillText('ai-agent.promo', 60, 590);
+    resolve(c.toDataURL('image/jpeg',0.92));
   });
 }
 async function remakeImage(i){
   let d=drafts[i]; if(!d) return;
-  let title=(d.body||d.text||'').split('\n')[0]||'家事が楽になる';
-  let url=await makePostImage(i + Math.floor(Math.random()*5), title);
+  let cond='';
+  try{ let m=String(d.meta||'').match(/条件：([\s\S]*?)(\nニュース：|$)/); cond=m?m[1]:''; }catch(e){}
+  let url=await makePostImageFromArticle(d.body||d.text||'', cond);
   d.imgUrl=url; d.imgProcessed=true; saveAcc(); renderDrafts();
 }
 function renderDrafts(){let w=document.getElementById('drafts');if(!w)return;w.innerHTML='';drafts.forEach((d,i)=>{let card=document.createElement('div');card.className='card';
 let meta=document.createElement('div');meta.style.cssText='background:#f0f0f0;padding:10px;border-radius:10px;font-size:12px;color:#555;white-space:pre-wrap';meta.textContent=(d.meta||'【確認用】');
 let metaLabel=document.createElement('div');metaLabel.style.cssText='font-size:11px;color:#999';metaLabel.textContent='↑ 【指示文】ここは投稿されません。条件・ニュースの確認用です。';
 let imgDiv=document.createElement('div');imgDiv.className='img';imgDiv.style.cssText='background:#eee;border-radius:10px;overflow:hidden;min-height:120px;display:flex;align-items:center;justify-content:center';if(d.imgUrl){let im=document.createElement('img');im.src=d.imgUrl;im.style.cssText='width:100%;display:block';imgDiv.appendChild(im);}else{imgDiv.textContent='🖼️ 画像なし - 下のボタンで作る';}
-let imgBtn=document.createElement('button');imgBtn.textContent='🖼️ 投稿用画像を作り直す（見栄え＋加工）';imgBtn.style.cssText='background:#000;color:#fff';imgBtn.onclick=()=>remakeImage(i);
-let imgNote=document.createElement('div');imgNote.style.cssText='font-size:11px;color:#777';imgNote.textContent='画像は、本文に合う写真をネット（Unsplash・引用可）から探し、文字・色・切り取りで加工して、元画像と異なる投稿用画像にします。';
+let imgBtn=document.createElement('button');imgBtn.textContent='🖼️ 記事に合う画像を作り直す';imgBtn.style.cssText='background:#000;color:#fff';imgBtn.onclick=()=>remakeImage(i);
+let imgNote=document.createElement('div');imgNote.style.cssText='font-size:11px;color:#777';imgNote.textContent='画像は、記事の話題・感想・参考記事から作ります。記事を変えたら、「投稿用画像を作り直す」で、記事に合う画像に作り直せます。';
 let bodyLabel=document.createElement('div');bodyLabel.style.cssText='font-weight:bold;margin-top:8px';bodyLabel.textContent='【本文】 ← ここだけが投稿されます。指示文は入りません';
 let cleanBody=(d.body||d.text||'').split('\n').filter(ln=>{let t=ln.trim(); if(!t) return true; if(/記事の投稿|記事を書く|ランダムでよい|を探して|語り口調で記事|に対して.*ai-agent|を含むAI|ニュースを記事|ai-agent\.pr/.test(t)) return false; if(/^https?:\/\/ai-agent\.pr/.test(t)) return false; return true;}).join('\n').replace(/[^\n]*(記事の投稿|記事を書く|ランダム|を探して|語り口調|に対して|を含む)/g,'').replace(/\n{3,}/g,'\n\n').trim();
 if(cleanBody!==(d.body||d.text||'')){drafts[i].body=cleanBody;drafts[i].text=cleanBody;}
@@ -190,13 +213,51 @@ async function findUrlForTopic(topic){
   }catch(e){}
   return '';
 }
+async function findNewsForTopic(topic){
+  let out=[];
+  try{
+    let q=encodeURIComponent(topic);
+    let res=await fetch('https://news.google.com/rss/search?q='+q+'&hl=ja&gl=JP&ceid=JP:ja');
+    let txt=await res.text();
+    let items=[...txt.matchAll(/<item>[\s\S]*?<\/item>/g)].map(x=>x[0]);
+    for(let it of items.slice(0,3)){
+      let tm=it.match(/<title>([^<]+)<\/title>/);
+      let lm=it.match(/<link>([^<]+)<\/link>/);
+      let link=lm?lm[1]:'';
+      if(tm && link && link.indexOf('news.google.com')<0) out.push({title:tm[1].replace(/ - [^-]+$/,''), url:link});
+    }
+  }catch(e){}
+  return out;
+}
 function urlFromCond(c){let m=String(c||'').match(/https?:\/\/[^\s）\)]+/); return m?m[0]:'';}
 function makeBodyFromCond(c, newsTxt, i, angle){
-  // v3.32: 固定文は使わない。Xらしい口語で、塊ごとに違う作文にする。1塊だけ使う。指示文は入れない。
   let topic=cleanTopic(angle||topicFromCond(c))||'今日の話題';
   let kind=kindOfCond(c);
   let url=(newsTxt&&/^https?:\/\//.test(newsTxt))?newsTxt:(urlFromCond(c)||'');
-  let seed=(i*7+13)%1000;
+  let cond=String(c||'');
+  let refs=[];
+  try{ refs=JSON.parse(newsTxt||'[]'); if(!Array.isArray(refs)) refs=[]; }catch(e){ refs=[]; }
+  if(!refs.length && url) refs=[{title:'', url:url}];
+  let isSummary=/まとめ|要約|複数の記事|いくつかの記事|探して|記事をまとめ|繋げ|つなげ/.test(cond);
+  if(isSummary){
+    let lines=[];
+    lines.push(topic+'、複数の記事を読んでみた。');
+    let shown=refs.slice(0,2);
+    shown.forEach(r=>{ if(r.title) lines.push('・'+r.title); });
+    if(!shown.length) lines.push('・気になる記事を2〜3件、読み比べてみた。');
+    let impressions=[
+      '私の感想は、正直、思ったより動きが早い。様子見してたら、置いていかれそう。',
+      '私の感想は、話が大きいぶん、1つだけ覚えるなら「今、何が変わったか」だと思う。',
+      '私の感想は、賛成・反対より先に、事実を1つずつ見た方がいい。煽りに流されそうになる。',
+      '私の感想は、これ、他人事じゃない。AIを使う側にも、関わってくる話だと思う。',
+      '私の感想は、結論はまだ出ない。でも、知らないままより、知ってた方がいい。'
+    ];
+    lines.push(impressions[Math.floor(Math.random()*impressions.length)]);
+    let linkUrl=(shown[0]&&shown[0].url)||url;
+    if(linkUrl) lines.push(linkUrl);
+    return lines.join('\n');
+  }
+let seed=(i*7+13)%1000;
   let pick=(arr)=>arr[(i+seed)%arr.length];
   // 家事: ユーザーの例のニュアンス（まじ使える / しんどい / 7人の私が確実に言える…）
   if(kind==='house'){
@@ -294,7 +355,10 @@ async function autoGenerateNow(){
       let angle=topicFromCond(c);
       usedTopics.push(angle);
       let foundUrl='';
-      try{foundUrl=await findUrlForTopic(angle);}catch(e){}
+      let refs=[];
+      try{refs=await findNewsForTopic(angle);}catch(e){}
+      if(refs.length) foundUrl=JSON.stringify(refs);
+      else { try{foundUrl=await findUrlForTopic(angle);}catch(e){} }
       let body='';
       let tried=new Set();
       for(let attempt=0;attempt<8;attempt++){
@@ -307,7 +371,7 @@ async function autoGenerateNow(){
       let oneNews=(newsItems[i%Math.max(1,newsItems.length)]||{}).title||'';
       drafts.push({meta:'【自動生成 '+new Date().toLocaleDateString()+' '+(drafts.length+1)+'】\n使った塊：1件だけ（他の塊は混ぜていません）\n条件：'+c.slice(0,200)+'\nニュース：'+String(oneNews).slice(0,100), body:body, text:body, img:'🖼️', imgPrompt:'この塊の話題に合う画像', auto:true, post:false, blockIndex:order[i%order.length]});
     }
-    drafts.forEach((dd,ii)=>{ if(!dd.imgUrl) dd.imgUrl=POST_IMAGES[ii%POST_IMAGES.length].url; });
+    for(let dd of drafts){ if(!dd.imgUrl){ try{ let cm=''; try{ let m2=String(dd.meta||'').match(/条件：([\s\S]*?)(\nニュース：|$)/); cm=m2?m2[1]:''; }catch(e){} dd.imgUrl=await makePostImageFromArticle(dd.body||dd.text||'', cm); }catch(e){} } }
     saveAcc();renderDrafts();localStorage.setItem('xpromo_last_autogen',new Date().toISOString());
     let s=document.getElementById('autoGenStatus');if(s)s.textContent='生成しました：'+n+'件（'+new Date().toLocaleString()+'）次回：明日10:00';
     alert(n+'件、下書きに作りました。\n使った塊：\n'+usedTopics.join('\n')+'\n\n下書きを確認してください。投稿は本文だけです。');

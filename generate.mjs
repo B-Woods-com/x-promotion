@@ -19,6 +19,17 @@ if(BEARER){
     else console.log('X API response', JSON.stringify(j).slice(0,500));
   }catch(e){ console.log('X fetch failed', e.message); }
 } else console.log('No X_BEARER_TOKEN, skip X collect');
+
+function escXml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function makeSvgImage(theme, body, kind){
+  let bg = kind==='keiba' ? ['#0f2027','#2c5364'] : kind==='house' ? ['#ff9966','#ff5e62'] : kind==='money' ? ['#11998e','#38ef7d'] : kind==='work' ? ['#4e54c8','#8f94fb'] : ['#654ea3','#eaafc8'];
+  let emoji = kind==='keiba' ? '🏇' : kind==='house' ? '🏠' : kind==='money' ? '💰' : kind==='work' ? '💼' : '🤖';
+  let lines = String(body||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4);
+  let t1 = escXml(theme).slice(0,28);
+  let bodyLines = lines.map((l,i)=>`<text x="60" y="${300+i*40}" font-size="26" fill="#fff">${escXml(l).slice(0,30)}</text>`).join('');
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="1200" height="630" fill="url(#g)"/><text x="60" y="130" font-size="96">${emoji}</text><text x="60" y="230" font-size="44" font-weight="bold" fill="#fff">${t1}</text>${bodyLines}<text x="60" y="590" font-size="22" fill="rgba(255,255,255,0.8)">ai-agent.promo</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
 for(const acc of data.accounts){
   if(!data.perAccount[acc]) data.perAccount[acc]={condBlocks:[],newsItems:[],drafts:[],genCount:5,quoteCount:3};
   const d=data.perAccount[acc];
@@ -38,6 +49,8 @@ for(const acc of data.accounts){
     const isKeiba=/競馬|競艇|競輪|予想/.test(theme); const isHouse=/家事|主婦|掃除|洗濯|料理|献立/.test(cond);
     const news=newsTitles[0]||'';
     let topicUrl='';
+    let refTitles=[];
+    try{ const rss2=await fetch('https://news.google.com/rss/search?q='+encodeURIComponent(theme)+'&hl=ja&gl=JP&ceid=JP:ja'); const rtxt2=await rss2.text(); const items2=[...rtxt2.matchAll(/<item>[\s\S]*?<\/item>/g)].map(x=>x[0]).slice(0,3); for(let it of items2){ let tm=it.match(/<title>([^<]+)<\/title>/); let lm=it.match(/<link>([^<]+)<\/link>/); if(tm&&lm&&lm[1].indexOf('news.google.com')<0) refTitles.push({title:tm[1].replace(/ - [^-]+$/,''), url:lm[1]}); } if(refTitles.length) topicUrl=refTitles[Math.floor(Math.random()*refTitles.length)].url; }catch(e){}
     try{ const rss=await fetch('https://news.google.com/rss/search?q='+encodeURIComponent(theme)+'&hl=ja&gl=JP&ceid=JP:ja'); const rtxt=await rss.text(); const links=[...rtxt.matchAll(/<link>([^<]+)<\/link>/g)].map(x=>x[1]).filter(u=>u.indexOf('news.google.com')<0); if(links.length) topicUrl=links[Math.floor(Math.random()*links.length)]; }catch(e){}
     const patterns=isKeiba?[
       `${theme}、これ、まじで使える。\n気になってた人、1回試してみて。\n${topicUrl}`,
@@ -59,9 +72,18 @@ for(const acc of data.accounts){
       `わかる人いる？\nこれ、知らなかったの私だけ？\n試したら、思ったより良かった。`,
       `今日は1つだけ。\n完璧じゃなくていい。\n1つだけ、やってみて。`
     ];
-    const body=patterns[Math.floor(Math.random()*patterns.length)];
+    let body=patterns[Math.floor(Math.random()*patterns.length)];
+    if(/まとめ|要約|複数の記事|いくつかの記事|探して/.test(cond)){
+      let lines=[theme+'、複数の記事を読んでみた。'];
+      refTitles.slice(0,2).forEach(r=>{ if(r.title) lines.push('・'+r.title); });
+      if(!refTitles.length) lines.push('・気になる記事を2〜3件、読み比べてみた。');
+      let imps=['私の感想は、正直、思ったより動きが早い。様子見してたら、置いていかれそう。','私の感想は、話が大きいぶん、1つだけ覚えるなら「今、何が変わったか」だと思う。','私の感想は、賛成・反対より先に、事実を1つずつ見た方がいい。煽りに流されそうになる。','私の感想は、これ、他人事じゃない。AIを使う側にも、関わってくる話だと思う。'];
+      lines.push(imps[Math.floor(Math.random()*imps.length)]);
+      if(topicUrl) lines.push(topicUrl);
+      body=lines.join('\n');
+    }
     const meta=`【自動生成 ${today} ${i+1}】\n使った塊：1件だけ（他の塊は混ぜていません）\n条件：${cond.slice(0,200)}\nニュース：${news}`;
-    d.drafts.push({meta, body, text:body, img:'🖼️', imgPrompt:'家事を楽にする女性 明るいキッチン', auto:true, post:false});
+    d.drafts.push({meta, body, text:body, img:'🖼️', imgUrl: makeSvgImage(theme, body, isKeiba?'keiba':isFriend?'friend':isHouse?'house':'general'), imgPrompt:'家事を楽にする女性 明るいキッチン', auto:true, post:false});
   }
 }
 data.updatedAt=new Date().toISOString();
