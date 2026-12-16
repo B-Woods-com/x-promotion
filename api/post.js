@@ -1,74 +1,160 @@
-// x-promotion v3.52 /api/post
-// OAuth 2.0 (X_OAUTH2_TOKEN) で文字だけ直接投稿する。
-// OAuth 1.0a は 2026/12/1 以降に作ったアプリでは使えないため、
-// 画像付きの直接投稿はしない。画像付きは Xアプリのボタンで投稿する。
+// x-promotion v3.53 api/post.js
+// 文章だけ: OAuth 2.0 で /2/tweets に投稿
+// 画像付き: OAuth 2.0 で v2 media/upload を試す。ダメなら文章だけでは投稿せず、エラーを返す。
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default async function handler(req, res) {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'POST only' });
   }
 
-  let body = req.body;
-  if (typeof body === 'string') {
-    try { body = JSON.parse(body); } catch (e) { body = {}; }
-  }
-  body = body || {};
-  const text = (body.text || body.body || '').toString().trim();
-  const hasImage = !!(body.imageUrl || body.image || body.mediaUrl || body.media_id || body.imageData);
-
-  if (!text) {
-    return res.status(400).json({ ok: false, error: '本文が空です。' });
-  }
-  if (text.length > 280) {
-    return res.status(400).json({ ok: false, error: '本文が280文字を超えています。' });
-  }
-  // 画像付きは直接投稿しない。Xアプリのボタンで投稿してもらう。
-  if (hasImage) {
-    return res.status(200).json({
-      ok: false,
-      imageNotSupported: true,
-      error: '画像付きは直接投稿できません。「Xアプリで開いて投稿する」ボタンで投稿してください。',
-    });
-  }
-
   const token = process.env.X_OAUTH2_TOKEN;
   if (!token) {
-    return res.status(500).json({ ok: false, error: 'X_OAUTH2_TOKEN が Vercel に設定されていません。' });
+    return res.status(500).json({ ok: false, error: 'X_OAUTH2_TOKEN が Vercel に設定されていません' });
+  }
+
+  let body = req.body;
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch { body = {}; }
+  }
+  const text = String((body && body.text) || '').trim();
+  const imageUrl = String((body && (body.imageUrl || body.image)) || '').trim();
+
+  if (!text) {
+    return res.status(400).json({ ok: false, error: '本文が空です' });
   }
 
   try {
-    const r = await fetch('https://api.x.com/2/tweets', {
+    let mediaId = null;
+
+    if (imageUrl) {
+      // 1) 画像をサーバー側で取得する
+      const imgRes = await fetch(imageUrl, {
+        headers: { 'User-Agent': 'Mozilla/5.0' },
+      });
+      if (!imgRes.ok) {
+        return res.status(502).json({
+          ok: false,
+          error: '画像の取得ができませんでした。手動で投稿してください',
+        });
+      }
+      const contentType = (imgRes.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+      const mediaType = contentType.startsWith('image/') ? contentType : 'image/jpeg';
+      const buf = Buffer.from(await imgRes.arrayBuffer());
+      if (buf.length === 0 || buf.length > 5 * 1024 * 1024) {
+        return res.status(502).json({
+          ok: false,
+          error: '画像のサイズが合わず、直接投稿できませんでした。手動で投稿してください',
+        });
+      }
+
+      // 2) v2 media/upload INIT
+      const initRes = await fetch('https://api.x.com/2/media/upload', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + token,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          media_type: mediaType,
+          media_category: 'tweet_image',
+          total_bytes: buf.length,
+        }),
+      });
+      const initJson = await initRes.json().catch(() => ({}));
+      if (!initRes.ok || !initJson?.data?.id) {
+        return res.status(502).json({
+          ok: false,
+          error: '画像のアップロードができませんでした。手動で投稿してください',
+          detail: initJson?.errors?.[0]?.message || initJson?.detail || ('HTTP ' + initRes.status),
+        });
+      }
+      mediaId = String(initJson.data.id);
+
+      // 3) APPEND
+      const form = new FormData();
+      form.append('media_id', mediaId);
+      form.append('segment_index', '0');
+      form.append('media', new Blob([buf], { type: mediaType }), 'image');
+      const appendRes = await fetch('https://api.x.com/2/media/upload', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token },
+        body: form,
+      });
+      if (!appendRes.ok) {
+        return res.status(502).json({
+          ok: false,
+          error: '画像のアップロードができませんでした。手動で投稿してください',
+          detail: 'APPEND HTTP ' + appendRes.status,
+        });
+      }
+
+      // 4) FINALIZE
+      const finRes = await fetch('https://api.x.com/2/media/upload', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + token,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ media_id: mediaId }),
+      });
+      const finJson = await finRes.json().catch(() => ({}));
+      if (!finRes.ok) {
+        return res.status(502).json({
+          ok: false,
+          error: '画像のアップロードができませんでした。手動で投稿してください',
+          detail: finJson?.errors?.[0]?.message || ('HTTP ' + finRes.status),
+        });
+      }
+
+      // 5) STATUS が succeeded になるまで待つ
+      for (let i = 0; i < 10; i++) {
+        const st = finJson?.data?.processing_info;
+        if (!st || st.state === 'succeeded') break;
+        if (st.state === 'failed') {
+          return res.status(502).json({
+            ok: false,
+            error: '画像の処理ができませんでした。手動で投稿してください',
+            detail: st.error?.message || '',
+          });
+        }
+        await sleep(Math.min((st.check_after_secs || 1) * 1000, 5000));
+        const chkRes = await fetch('https://api.x.com/2/media/upload?media_id=' + encodeURIComponent(mediaId) + '&command=STATUS', {
+          headers: { Authorization: 'Bearer ' + token },
+        });
+        const chkJson = await chkRes.json().catch(() => ({}));
+        if (chkJson?.data?.processing_info) {
+          finJson.data = chkJson.data;
+        } else if (chkJson?.data) {
+          finJson.data = chkJson.data;
+        }
+      }
+    }
+
+    // 6) ツイート投稿
+    const payload = { text };
+    if (mediaId) payload.media = { media_ids: [mediaId] };
+
+    const twRes = await fetch('https://api.x.com/2/tweets', {
       method: 'POST',
       headers: {
         Authorization: 'Bearer ' + token,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify(payload),
     });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) {
-      const msg =
-        (data && data.detail) ||
-        (data && data.title) ||
-        (data && data.error) ||
-        ('X API error: ' + r.status);
-      if (r.status === 401) {
-        return res.status(401).json({
-          ok: false,
-          error: 'Tokenの有効期限が切れました。Xで Access Token を作り直して、Vercelの X_OAUTH2_TOKEN を入れ直してください。',
-        });
-      }
-      if (r.status === 403) {
-        return res.status(403).json({
-          ok: false,
-          error: '権限がありません。Xのアプリで Read and Write と tweet.write を確認してください。',
-        });
-      }
-      return res.status(r.status).json({ ok: false, error: msg });
+    const twJson = await twRes.json().catch(() => ({}));
+    if (!twRes.ok) {
+      return res.status(502).json({
+        ok: false,
+        error: '投稿できませんでした',
+        detail: twJson?.errors?.[0]?.message || twJson?.detail || ('HTTP ' + twRes.status),
+      });
     }
-    return res.status(200).json({ ok: true, id: data && data.data && data.data.id });
+
+    return res.status(200).json({ ok: true, id: twJson?.data?.id || null, withImage: !!mediaId });
   } catch (e) {
-    return res.status(500).json({ ok: false, error: '投稿に失敗しました。' + (e && e.message ? e.message : '') });
+    return res.status(500).json({ ok: false, error: '投稿中にエラーが起きました', detail: String(e && e.message ? e.message : e) });
   }
 }
