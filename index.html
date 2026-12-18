@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.66</title><style>body{font-family:sans-serif;margin:0;background:#dfe3e8;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border:2px solid #111;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1.5px solid #888;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style><style>.xsec-divider{background:linear-gradient(90deg,#ffd600 0 20px,#111 20px);height:16px;border-radius:8px;margin:28px 0 14px 0;}</style>
-</head><body><header><h1>X-Promotion v3.66</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-Promotion v3.67</title><style>body{font-family:sans-serif;margin:0;background:#dfe3e8;color:#111}header{background:#000;color:#fff;padding:14px 16px}main{padding:14px;max-width:720px;margin:0 auto}.card{background:#fff;border:2px solid #111;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,.18)}button{padding:10px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:14px;margin:4px 4px 0 0}button.black{background:#000;color:#fff}button.red{background:#fff;color:#c00;border-color:#f5c6c6}input,textarea,select{width:100%;padding:10px;border:1.5px solid #888;border-radius:8px;margin:6px 0;box-sizing:border-box}textarea{line-height:1.6}.pill{display:inline-block;background:#eef;padding:4px 10px;border-radius:999px;margin:2px}.img{height:140px;border-radius:10px;background:linear-gradient(135deg,#a8c0ff,#fbc2eb);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:#666}.block{background:#f8f9fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;line-height:1.7}.acc-row{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:10px;border-radius:10px;margin:6px 0}</style><style>.xsec-divider{background:linear-gradient(90deg,#ffd600 0 20px,#111 20px);height:16px;border-radius:8px;margin:28px 0 14px 0;}</style>
+</head><body><header><h1>X-Promotion v3.67</h1><div style="font-size:12px">X宣伝ツール / 手動承認型</div></header><main>
 <div class="card" style="background:#fff7e6"><button class="black" onclick="toggleKaishu()" id="kaishuBtn">🛠️ 改修する ▼ 閉じています</button><p class="small">x-promotionを直してほしいところ、変えてほしいところを、ここに書いてください。書いたら「コピーする」でコピーして、Meta AIに貼ってください。次のバージョンで直します。</p><div id="kaishuBox" style="display:none"><textarea id="kaishuInput" rows="6" style="width:100%" placeholder="例）&#10;・「この記事に合うURL」の候補を、もっと多く出してほしい。&#10;・画像の候補を、縦長の写真も出してほしい。&#10;・下書きの文字を、もう少し大きくしてほしい。" oninput="saveKaishu()"></textarea><button class="black" onclick="copyKaishu()">📋 改修内容をコピーする（Meta AIに貼る用）</button><button onclick="clearKaishu()">改修内容を消す</button><div id="kaishuMsg" class="small"></div><p class="small">※ 書いた内容は、この端末に自動で保存されます。コピーしたら、Meta AIのチャットに貼ってください。</p></div></div>
 <div class="card" style="background:#f7f7f7"><button class="black" onclick="toggleSettings()" id="settingsBtn">⚙️ 設定する（アカウント・共有） ▼ 閉じています</button><p class="small">①と②の設定が終わったら、ここは閉じたままで大丈夫です。変更するときだけ開いてください。</p><div id="settingsBox" style="display:none"><div class="card"><b>👤 アカウント <span style='font-size:12px;color:#666'>※ 生成条件・ニュース・下書きは選んだアカウントごとに別々に保存されます</span></b><select onchange="switchAccount(this.value)" id="acc"></select><input id="newAcc" placeholder="追加するアカウント @xxx"><button class="black" onclick="addAcc()">アカウント追加</button><div id="accList"></div>
 <div style="background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px;margin-top:8px"><b>💾 データを守る（アカウント・塊・下書き）</b><div style="font-size:12px;color:#555">ツール更新（index.html差し替え）だけでは、この端末のデータは消えません。ブラウザの履歴削除・別端末・別ブラウザでは消えるので、ここから守れます。</div><div id="backupStatus" style="font-size:12px;color:#555"></div><button onclick="exportBackup()">📥 バックアップを保存（ファイル）</button><button onclick="restoreFromBackup()">↩️ 自動バックアップから戻す</button><label style="display:inline-block;border:1px solid #ccc;padding:8px;border-radius:8px;margin:4px">📂 ファイルから戻す <input type="file" accept=".json,application/json" onchange="importBackupFile(event)" style="display:none"></label></div><p class="small">削除したアカウントは、もう一度追加すれば再登録できます。アカウントはこの端末に保存されます。PCと携帯は別なので、移す時は下の「コピー→貼り付け」を使ってね。</p><button onclick="copyAcc()">アカウントをコピー（PC→携帯へ送る用）</button><textarea id="accShare" rows="2" placeholder="ここに貼り付けて「貼り付けで追加」を押す"></textarea><button class="black" onclick="pasteAcc()">貼り付けで追加する</button><div id="accShareMsg" class="small"></div></div>
 <div class="card"><b>🔄 PC⇄携帯 共有（GitHubを真ん中にする）</b><p class="small">PCで「共有保存」→ 携帯で「共有読み込み」で、生成条件・ニュース/他投稿・下書きが、アカウント別に同じになります。TokenはDeploy Helperと同じ扱いです。共有端末では保存しないでください。</p><input id="ghUser" oninput="saveGhSettings()" placeholder="GitHubユーザー名 例: B-Woods-com"><input id="ghRepo" oninput="saveGhSettings()" value="x-promotion" placeholder="リポジトリ名 例: x-promotion"><input id="ghToken" oninput="saveGhSettings()" type="password" placeholder="GitHub Token ghp_..."><div id="ghStatus" style="font-size:12px;color:#0a7;margin:6px 0">登録済み：読み込み中…</div><label style="display:flex;gap:10px"><input type="checkbox" id="saveGhChk" style="width:22px;height:22px"> <span>この端末にTokenを保存する</span></label><button class="black" onclick="syncSave()">📤 PCから携帯へ送る（共有保存）</button><button class="black" onclick="syncSave()">📤 携帯からPCへ送る（共有保存）</button><br><button class="black" onclick="syncLoad()">📥 受け取る（共有読み込み）</button><p class="small">※ 塊・アカウント・下書きを、GitHubの xpromo.json に送ります。「送る」はどっちの端末からでも同じです。送ったあと、もう片方で「受け取る」を押すと、塊が同じになります。</p><button onclick="clearGh()">Tokenをこの端末から消す</button><div id="syncMsg" class="small"></div><p class="small">※ 初回は「共有保存」を押すと、GitHubに xpromo.json が作られます。リポジトリが無い場合は、GitHubで先に作ってください。</p></div></div></div><div class="card"><b>🚀 更新をGitHubに自動で上げる</b><p class="small">「やること（1か所だけ）」の Replace → Commit changes を、ここで1ボタンにします。使うのは、設定の中のPC⇄携帯共有と同じGitHub Tokenです。パスワード・ワンタイムコードは、ここでは絶対に入力しません。トークンを作るときだけ、GitHubの画面で入力します。上げる前は、毎回「上げていいですか？」と許可を求めます。</p><details><summary>トークンの作り方（初回だけ）</summary><p class="small">① GitHubを開く → 右上のアイコン → Settings → 左下 Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic) ② Noteに「x-promotion」と書く ③ 「repo」にチェック ④ Generate token → 出てきた ghp_… をコピー → 設定の中の「GitHub Token」欄に貼る → 「この端末にTokenを保存する」にチェック。※ このときGitHubがパスワード・ワンタイムコードを聞いたら、GitHubの画面で入力してください。ここ（x-promotion）では聞きません。</p></details><label>上げるファイル（新しい index.html）<input type="file" id="deployFile" onchange="showDeployFileName()"></label><p class="small">※ ファイルが見えないとき：選ぶ画面で「写真」ではなく、上の「ブラウズ」→「ダウンロード」を開いてください。index.html は「ダウンロード」の中にあります。名前が「index (1).html」でも大丈夫です。</p><button class="black" onclick="ghAutoDeploy()">選んだファイルをGitHubに上げる（上げる前に許可を求めます）</button><div id="deployMsg" class="small"></div><p class="small">上がったら、Vercelが自動で再デプロイします（1〜2分）。新しいバージョン番号が表示されたら完了です。</p></div>
-<div id="currentAccBanner" style="background:#000;color:#fff;padding:10px;border-radius:10px;margin:6px 0;font-weight:bold">現在操作中：読み込み中…</div><div class="card"><b>🔢 生成数設定 (1日あたり)</b><br><label>記事＋画像（セット）の生成数</label><select id="genCount"><option>3</option><option selected>5</option><option>10</option></select><label>引用記事の生成数</label><select id="quoteCount"><option>1</option><option selected>3</option><option>5</option><option>10</option></select><button class="black" onclick="saveCounts()">生成数を保存</button><div class="small">今日の生成予定: 記事+画像 <span id="showGen">5</span>件 / 引用記事 <span id="showQuote">3</span>件</div></div>
+<div id="currentAccBanner" style="background:#000;color:#fff;padding:10px;border-radius:10px;margin:6px 0;font-weight:bold">現在操作中：読み込み中…</div><div class="card"><b>🔢 生成数設定 (1日あたり)</b><br><label>記事＋画像（セット）の生成数</label><select id="genCount"><option>3</option><option selected>5</option><option>10</option></select><button class="black" onclick="saveCounts()">生成数を保存</button><div class="small">今日の生成予定: 記事+画像 <span id="showGen">5</span>件</div></div>
 <div class="card"><b>🧩 生成条件（ひとつの塊として扱う）</b><p class="small">ひとつひとつの指示ではなく、改行できるひとつの塊で書きます。定型化しません。自由に入力してください。</p><textarea id="condInput" rows="5" placeholder="例）&#10;テーマ：家事に有用なAIエージェントに関すること。&#10;トーン：女性が家事の苦労が解決された明るい感じ。&#10;URL：家事に有用なAIエージェントがネット上にあれば紹介するURLを記載する。"></textarea><button class="black" onclick="addCondBlock()">この塊を追加する</button><br><button onclick="diagnoseBlocks()">🔍 塊のありかを診断する</button><button onclick="restoreAllBlocks()">♻️ すべての場所から塊を復元する</button><pre id="blockDiag" style="white-space:pre-wrap;font-size:11px;color:#555;background:#f8f9fa;padding:8px;border-radius:8px"></pre><button onclick="cancelEditCond()" id="cancelCondBtn" style="display:none">編集をやめる</button><div id="condBlocks"></div></div>
 <div class="card"><b>📰 収集したニュース / 他投稿</b><div style="background:#eef4ff;padding:10px;border-radius:10px;margin:8px 0"><b>🔗 URLだけ貼る（かんたん）</b><p class="small">XアプリでコピーしたURLを貼るだけ。タイトル・種別は自動で入ります。</p><input id="quickUrl" placeholder="https://x.com/〇〇/status/〜 をここに貼る"><button class="black" onclick="quickAddNews()">URLだけ貼って追加する</button></div><p class="small">↓ 細かく入れたいときは、こちら（今まで通り）</p><p class="small">ここに入れたニュース・他投稿は、携帯⇄PCで同期されます。</p><input id="newsTitle" placeholder="例：【ニュース】タイトル / 【他投稿】投稿の内容"><input id="newsUrl" placeholder="リンク URL（Xの投稿URLか記事URL）"><select id="newsType"><option>【ニュース】</option><option>【他投稿】</option></select><button class="black" onclick="addNews()">ニュース / 他投稿を追加する</button><br><button onclick="collectNews()">📰 ニュースを収集する</button><button onclick="collectOtherPosts()">🐦 X上の他の投稿を収集する</button><p class="small">※ ダミーは作りません。「X上の他の投稿を収集する」は、まず Vercel のサーバー（/api/collect）に取りに行きます。サーバーにキーが無い場合は、X検索を開いて実投稿のURLを貼って追加してください。集めたものは、ツールからはXに上がりません。「Xでこの投稿を開いてリポストする」でXアプリでリポストしてから、「Xでリポスト済み」で一覧から消してください。</p><div id="newsList"></div><hr><div><b>【他投稿】とは</b><p class="small">他のユーザー（または自分自身）の投稿を、元の投稿者の情報を残したまま自分のフォロワーに向けて再共有・拡散する機能</p></div></div>
 <div class="card"><b>🔗 URLから記事を作る</b><p class="small">話題を書くか、記事のURLを貼ってください。話題なら、インターネットから合うURLを探して一覧を出します。URLなら、その記事から下書きを1件作ります。</p><input id="urlMakerInput" style="width:100%" placeholder="例：家事 AIエージェント ／ https://…"><button class="black" onclick="urlMakerGo()">🔍 探す・作る</button><div id="urlMakerResults"></div></div>
@@ -88,7 +88,7 @@ if(total>3){let b=document.createElement('button');b.style.cssText='width:100%;p
 }
 function addCondBlock(){let v=document.getElementById('condInput').value.trim();if(!v)return;if(editingCond>=0){condBlocks[editingCond]=v;editingCond=-1;document.getElementById('cancelCondBtn').style.display='none';}else{condBlocks.push(v);}document.getElementById('condInput').value='';showAllConds=false;saveAcc();renderConds();}
 function cancelEditCond(){editingCond=-1;document.getElementById('condInput').value='';document.getElementById('cancelCondBtn').style.display='none';}
-function saveCounts(){document.getElementById('showGen').textContent=document.getElementById('genCount').value;document.getElementById('showQuote').textContent=document.getElementById('quoteCount').value;alert('保存しました');}
+function saveCounts(){let g=document.getElementById('genCount');let sg=document.getElementById('showGen');if(g&&sg)sg.textContent=g.value;alert('保存しました');}
 const POST_IMAGES=[
   {url:'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80', label:'明るいキッチン'},
   {url:'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80', label:'掃除'},
@@ -598,6 +598,8 @@ function addMetaAiDraft(){
   if(ta) ta.value=''; saveAcc(); renderDrafts(); alert('Meta AIの作文を下書きにしました。');
 }
 async function autoGenerateNow(){
+  let statusEl=document.getElementById('autoGenStatus');
+  let setStatus=(t)=>{ if(statusEl) statusEl.textContent=t; };
   try{
     saveCurrentToStore();
     let rescued=rescueBlocks();
@@ -610,15 +612,18 @@ async function autoGenerateNow(){
     for(let k=0;k<condBlocks.length;k++) order.push(k);
     for(let k=order.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));let tmp=order[k];order[k]=order[j];order[j]=tmp;}
     let usedTopics=[];
+    setStatus('生成中… 1件目を作っています（URL・画像が遅いときは飛ばします）');
     for(let i=0;i<n;i++){
       let c=condBlocks[order[i%order.length]]||'';
       let angle=topicFromCond(c);
       usedTopics.push(angle);
+      // v3.67: URL探しは最大4秒で打ち切り。ここで止まると全体が読み込み中のままになるため
       let foundUrl='';
-      let refs=[];
-      try{refs=await findNewsForTopic(angle);}catch(e){}
-      if(refs.length) foundUrl=JSON.stringify(refs);
-      else { try{foundUrl=await findUrlForTopic(angle);}catch(e){} }
+      try{
+        let refs=await withTimeout(findNewsForTopic(angle), 4000);
+        if(refs && refs.length) foundUrl=JSON.stringify(refs);
+        else { let u2=await withTimeout(findUrlForTopic(angle), 4000); if(u2) foundUrl=u2; }
+      }catch(e){}
       let body='';
       let tried=new Set();
       for(let attempt=0;attempt<8;attempt++){
@@ -630,12 +635,28 @@ async function autoGenerateNow(){
       body=body.replace(/\n+$/,'');
       let oneNews=(newsItems[i%Math.max(1,newsItems.length)]||{}).title||'';
       drafts.push({meta:'【自動生成 '+new Date().toLocaleDateString()+' '+(drafts.length+1)+'】\n使った塊：1件だけ（他の塊は混ぜていません）\n条件：'+c.slice(0,200)+'\nニュース：'+String(oneNews).slice(0,100), body:body, text:body, img:'🖼️', imgPrompt:'この塊の話題に合う写真・実写風の画像（イラスト禁止）', auto:true, post:false, blockIndex:order[i%order.length]});
+      // v3.67: 画像を待たずに、1件ごとに保存・表示する。ここが直前の「読み込み中のまま・0件」の原因
+      try{ saveAcc(); }catch(e){}
+      try{ renderDrafts(); }catch(e){}
+      setStatus('生成中… '+(i+1)+' / '+n+'件 できました');
     }
-    for(let dd of drafts){ if(!dd.imgUrl){ try{ let cm=''; try{ let m2=String(dd.meta||'').match(/条件：([\s\S]*?)(\nニュース：|$)/); cm=m2?m2[1]:''; }catch(e){} let tp=cleanTopic(topicFromCond(cm)||'')||'今日の話題'; let found=await withTimeout(searchImagesForTopic(tp, dd.body||dd.text||''), 4000); if(found && found.length){ let pick=found[Math.floor(Math.random()*Math.min(3,found.length))]; dd.imgUrl=pick.full; dd.imgCredit=pick.credit; } else { let _r=await makePostImageFromArticle(dd.body||dd.text||'', cm); dd.imgUrl=(_r&&_r.url)||_r||''; dd.imgCredit=(_r&&_r.credit)||''; } }catch(e){} } }
-    saveAcc();renderDrafts();localStorage.setItem('xpromo_last_autogen',new Date().toISOString());
-    let s=document.getElementById('autoGenStatus');if(s)s.textContent='生成しました：'+n+'件（'+new Date().toLocaleString()+'）次回：明日10:00';
-    alert(n+'件、下書きに作りました。\n塊：全'+condBlocks.length+'件\n使った塊：\n'+usedTopics.join('\n')+'\n\n下書きを確認してください。投稿は本文だけです。');
-  }catch(e){alert('生成で止まりました：'+e.message+'\n一度ページを更新して、もう一度押してください。');}
+    localStorage.setItem('xpromo_last_autogen',new Date().toISOString());
+    setStatus('生成しました：'+n+'件（'+new Date().toLocaleString()+'）次回：明日10:00 ／ 画像を探しています…');
+    alert(n+'件、下書きに作りました。\n塊：全'+condBlocks.length+'件\n使った塊：\n'+usedTopics.join('\n')+'\n\n下書きを確認してください。投稿は本文だけです。画像は後から1件ずつ付きます。');
+    // v3.67: 画像は後付け・1件ずつ保存。画像探しが遅くても本文は残る
+    for(let dd of drafts){
+      if(dd.imgUrl) continue;
+      try{
+        let cm=''; try{ let m2=String(dd.meta||'').match(/条件：([\s\S]*?)(\nニュース：|$)/); cm=m2?m2[1]:''; }catch(e){}
+        let tp=cleanTopic(topicFromCond(cm)||'')||'今日の話題';
+        let found=await withTimeout(searchImagesForTopic(tp, dd.body||dd.text||''), 4000);
+        if(found && found.length){ let pick=found[Math.floor(Math.random()*Math.min(3,found.length))]; dd.imgUrl=pick.full; dd.imgCredit=pick.credit; }
+        else { let _r=await withTimeout(makePostImageFromArticle(dd.body||dd.text||'', cm), 4000); if(_r){ dd.imgUrl=(_r&&_r.url)||_r||''; dd.imgCredit=(_r&&_r.credit)||''; } }
+        try{ saveAcc(); renderDrafts(); }catch(e){}
+      }catch(e){}
+    }
+    setStatus('生成しました：'+n+'件（'+new Date().toLocaleString()+'）次回：明日10:00');
+  }catch(e){ setStatus('生成で止まりました：'+(e&&e.message?e.message:e)); alert('生成で止まりました：'+(e&&e.message?e.message:e)+'\n下書きは、作れた分だけ残っています。一度ページを更新して確認してください。'); }
 }
 function checkAutoGen(){let on=document.getElementById('autoGenOn');if(!on||!on.checked)return;let t=document.getElementById('autoGenTime');let hhmm=(t&&t.value)||'10:00';let now=new Date();let today=now.toISOString().slice(0,10);let last=localStorage.getItem('xpromo_last_autogen')||'';if(last.slice(0,10)===today){alert('今日はもう生成済みです。');return;}let cur=now.getHours()*60+now.getMinutes();let parts=hhmm.split(':');let target=parseInt(parts[0],10)*60+parseInt(parts[1],10);if(cur>=target){autoGenerateNow();}else{alert('まだ'+hhmm+'になっていません。');}}
 
